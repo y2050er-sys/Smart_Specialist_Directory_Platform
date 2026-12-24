@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لوحة استقبال وإدارة المقترحات | دليل الأخصائي الذكي</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <meta name="theme-color" content="#0f4c3a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-dark: #093528;
+      --primary-soft: #e7f2ee;
+      --gold: #c8a24a;
+      --gold-dark: #9c7926;
+      --gold-soft: #faf3e0;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #1b2a25;
+      --muted: #5a6d66;
+      --border: #dde5e2;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --success: #1b7a4e;
+      --success-soft: #e6f6ee;
+      --warning: #b7791f;
+      --warning-soft: #fef6e4;
+      --info: #1a5276;
+      --info-soft: #eaf2f8;
+      --shadow-sm: 0 2px 8px rgba(15, 76, 58, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 76, 58, 0.10);
+      --shadow-lg: 0 12px 32px rgba(9, 53, 40, 0.18);
+      --radius: 14px;
+      --font-main: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ===== LOCK SCREEN ===== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #175c47 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 5000;
+    }
+    .lock-screen.hidden { display: none; }
+    .lock-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .lock-logo {
+      width: 72px; height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
+      overflow: hidden;
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lock-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .lock-card h1 { font-size: 1.25rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .lock-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .pin-input:focus { border-color: var(--primary); }
+
+    /* ===== TOP HEADER ===== */
+    .top-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 12px 18px;
+      border-bottom: 2.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 14px rgba(9, 53, 40, 0.22);
+    }
+    .brand-row { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 11px;
+      border: 2px solid var(--gold); overflow: hidden; background: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 0.76rem; color: #e9d9b0; }
+
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(200,162,74,0.5);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .hdr-btn:hover { background: var(--gold); color: var(--primary-dark); }
+    .hdr-btn.live-on { background: rgba(27,122,78,0.45); border-color: #6ee7b7; }
+
+    /* ===== MAIN WRAPPER ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 14px 42px; }
+
+    /* ===== KPI STATS ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.info { border-top-color: var(--info); }
+    .kpi-card.success { border-top-color: var(--success); }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    /* ===== SYNC STATUS BANNER ===== */
+    .sync-banner {
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold-soft) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sync-info { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
+    .sync-sub { font-size: 0.77rem; color: var(--muted); font-weight: 500; }
+
+    /* ===== TOOLBAR ===== */
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toolbar input[type="text"], .toolbar select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #fafcfb;
+      outline: none;
+    }
+    .toolbar input[type="text"] { flex: 1; min-width: 210px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--primary); background: #fff; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9px; border: 1px solid transparent;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: var(--primary-dark); }
+    .btn-gold:hover { background: #b48d36; color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--primary-dark); }
+    .btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(192,57,43,0.22); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    /* ===== SUGGESTION CARDS ===== */
+    .sug-list { display: flex; flex-direction: column; gap: 12px; }
+    .sug-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+    .sug-card:hover { box-shadow: var(--shadow-md); }
+    .sug-card.st-new { border-right-color: var(--gold); }
+    .sug-card.st-review { border-right-color: var(--info); }
+    .sug-card.st-done { border-right-color: var(--success); }
+    .sug-card.st-archived { border-right-color: #95a5a6; opacity: 0.86; }
+
+    .sug-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 10px;
+    }
+    .sug-sender { font-size: 0.96rem; font-weight: 800; color: var(--primary-dark); }
+    .sug-org { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .sug-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .badge-time { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid rgba(15,76,58,0.18); direction: ltr; unicode-bidi: embed; }
+    .badge-cat { background: var(--gold-soft); color: var(--gold-dark); }
+    .badge-src { background: var(--info-soft); color: var(--info); }
+    .badge-st-new { background: #fef3c7; color: #92400e; }
+    .badge-st-review { background: var(--info-soft); color: var(--info); }
+    .badge-st-done { background: var(--success-soft); color: var(--success); }
+    .badge-st-archived { background: #eef1f1; color: #566573; }
+
+    .sug-body {
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      background: #f9fbfa;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e6eeeb;
+      margin-bottom: 12px;
+    }
+
+    .sug-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .note-row { display: flex; gap: 6px; flex: 1; min-width: 240px; }
+    .note-row input {
+      flex: 1; padding: 7px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-family: inherit; font-size: 0.82rem; outline: none;
+    }
+    .note-row input:focus { border-color: var(--primary); }
+
+    .empty-state {
+      background: #fff;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ===== MODALS & TOAST ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 30, 22, 0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 14px; z-index: 3000; backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 720px;
+      max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+      border: 1.5px solid var(--gold); box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      padding: 13px 16px; background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1.1rem;
+    }
+    .modal-body { padding: 18px; overflow-y: auto; flex: 1; font-size: 0.88rem; }
+    .modal-foot {
+      padding: 11px 16px; border-top: 1px solid var(--border);
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; background: #f8faf9;
+    }
+
+    .code-box {
+      background: #10241d;
+      color: #dff5ec;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 240px;
+      margin: 10px 0;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--primary-dark); color: #fff; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 4000;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== PRINT ===== */
+    #printArea { display: none; }
+    @media print {
+      body { background: #fff !important; }
+      .lock-screen, .top-header, .container, .modal-backdrop, .toast { display: none !important; }
+      #printArea { display: block !important; padding: 18px 22px; direction: rtl; font-family: 'Cairo', Arial, sans-serif; color: #000; }
+      .p-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f4c3a; padding-bottom: 8px; margin-bottom: 12px; }
+      .p-title { text-align: center; font-size: 18px; font-weight: 800; color: #0f4c3a; margin: 10px 0 14px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { border: 1px solid #333; padding: 6px 8px; text-align: right; vertical-align: top; }
+      th { background: #e7f2ee; }
+      .p-foot { margin-top: 26px; display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== DEVELOPER PIN LOCK SCREEN ===== -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-logo">
+        <img src="logo.jpg" alt="الشعار" onerror="this.style.display='none'; this.parentElement.innerHTML='🛡️';" />
+      </div>
+      <h1>لوحة استقبال مقترحات التطوير</h1>
+      <p>واجهة المطور الخاصة بمنصة «دليل الأخصائي الذكي»<br/>أ. ياسر محمد السيد السيد — مسؤول الاتحادات الطلابية</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+      <button class="btn btn-primary" style="width:100%; padding:11px; font-size:0.95rem;" onclick="unlockAdmin()">🔓 دخول لوحة الاستقبال</button>
+      <div style="margin-top:10px; font-size:0.76rem; color:var(--muted);">
+        الرمز الافتراضي أول مرة: <strong>2026</strong> (يمكنك تغييره من الإعدادات بالداخل)
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOP HEADER ===== -->
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="brand-logo">
+        <img src="logo.jpg" alt="شعار دليل الأخصائي الذكي" onerror="this.style.display='none'; this.parentElement.innerHTML='📬';" />
+      </div>
+      <div>
+        <div class="brand-title">لوحة استقبال مقترحات التطوير</div>
+        <div class="brand-sub">دليل الأخصائي الذكي — متابعة دقيقة باليوم والتاريخ والثانية</div>
+      </div>
+    </div>
+
+    <div class="hdr-actions">
+      <button id="syncNowBtn" class="hdr-btn" onclick="syncAllSources(true)">🔄 تحديث الاستقبال</button>
+      <button class="hdr-btn" onclick="openCloudModal()">☁️ الربط السحابي</button>
+      <button class="hdr-btn" onclick="openPinModal()">🔐 تغيير الرمز</button>
+      <a class="hdr-btn" href="index.html">🏛️ فتح المنصة الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- KPI SUMMARY CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiTotal">0</div>
+        <div class="kpi-lbl">📬 إجمالي المقترحات</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-val" id="kpiNew">0</div>
+        <div class="kpi-lbl">🆕 جديدة (بانتظار المراجعة)</div>
+      </div>
+      <div class="kpi-card info">
+        <div class="kpi-val" id="kpiReview">0</div>
+        <div class="kpi-lbl">🔎 قيد الدراسة</div>
+      </div>
+      <div class="kpi-card success">
+        <div class="kpi-val" id="kpiDone">0</div>
+        <div class="kpi-lbl">✅ تم تنفيذها</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiOrgs">0</div>
+        <div class="kpi-lbl">🏫 مدارس وإدارات مشاركة</div>
+      </div>
+    </section>
+
+    <!-- SYNC STATUS BANNER -->
+    <section class="sync-banner">
+      <div>
+        <div class="sync-info" id="syncStatusText">📡 وضع الاستقبال المحلي النشط (مربوط فورياً بـ index.html على هذا المتصفح)</div>
+        <div class="sync-sub" id="syncStatusSub">لاستقبال مقترحات الزملاء من هواتفهم وأجهزتهم تلقائياً عبر الإنترنت، فعّل «الربط السحابي المجاني» في خطوتين.</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" onclick="openCloudModal()">☁️ إعداد الربط السحابي</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          📥 استيراد ملف (JSON)
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importSuggestionsJson(event)" />
+        </label>
+        <button class="btn btn-outline btn-sm" onclick="openManualAddModal()">+ تسجيل مقترح يدوياً</button>
+      </div>
+    </section>
+
+    <!-- FILTER & EXPORT TOOLBAR -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو المدرسة أو نص المقترح أو التاريخ..." oninput="renderList()" />
+        <select id="statusFilter" onchange="renderList()">
+          <option value="all">كل الحالات</option>
+          <option value="جديد">جديد</option>
+          <option value="قيد الدراسة">قيد الدراسة</option>
+          <option value="تم التنفيذ">تم التنفيذ</option>
+          <option value="مؤرشف">مؤرشف</option>
+        </select>
+        <select id="catFilter" onchange="renderList()">
+          <option value="all">كل المجالات</option>
+          <option value="إضافة سجل أو نموذج جديد">إضافة سجل أو نموذج جديد</option>
+          <option value="إضافة قرار وزاري أو نشرة">إضافة قرار وزاري أو نشرة</option>
+          <option value="تطوير أداة أو حاسبة ذكية">تطوير أداة أو حاسبة ذكية</option>
+          <option value="تحسين التصميم أو الاستماع الصوتي">تحسين التصميم أو الاستماع الصوتي</option>
+          <option value="مقترح عام آخر">مقترح عام آخر</option>
+        </select>
+        <select id="sortOrder" onchange="renderList()">
+          <option value="newest">الأحدث أولاً</option>
+          <option value="oldest">الأقدم أولاً</option>
+        </select>
+      </div>
+      <div class="toolbar-row" style="justify-content:space-between; border-top:1px dashed var(--border); padding-top:10px;">
+        <span id="filteredCountLabel" style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">المعروض: 0 مقترح</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="exportExcelCsv()">📊 تصدير Excel (CSV)</button>
+          <button class="btn btn-outline btn-sm" onclick="exportWordReport()">📄 تصدير Word</button>
+          <button class="btn btn-outline btn-sm" onclick="exportTxtFile()">📝 تصدير TXT</button>
+          <button class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 نسخ احتياطي JSON</button>
+          <button class="btn btn-gold btn-sm" onclick="printAllFiltered()">🖨️ طباعة تقرير رسمي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUGGESTIONS INBOX LIST -->
+    <section id="suggestionsList" class="sug-list"></section>
+
+  </main>
+
+  <!-- ===== CLOUD SYNC SETUP MODAL (GOOGLE APPS SCRIPT) ===== -->
+  <div id="cloudModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('cloudModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>☁️ الربط السحابي المجاني لاستقبال المقترحات من جميع الأجهزة</h3>
+        <button class="modal-close" onclick="closeModal('cloudModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;">لأن GitHub Pages استضافة ثابتة، يتيح لك هذا الربط المجاني عبر <strong>Google Sheets + Apps Script</strong> استقبال كل مقترح يكتبه أي زميل من هاتفه فوراً هنا في هذه اللوحة مع حفظ نسخة دائمة في جدول Google Sheets خاص بك:</p>
+        <ol style="padding-right:20px; margin-bottom:12px; font-size:0.85rem;">
+          <li>افتح <a href="https://sheets.new" target="_blank" style="color:var(--primary); font-weight:800;">جدول Google Sheets جديد (sheets.new)</a> ومن القائمة العلوية اختر: <strong>الإضافات (Extensions) ← برمجة التطبيقات (Apps Script)</strong>.</li>
+          <li>امسح الكود الموجود وألصق الكود التالي واضغط حفظ:</li>
+        </ol>
+        <div class="code-box" id="appsScriptCode">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["id","day","date","time","name","org","category","text","status","devNote"]);
+  }
+  var d = JSON.parse(e.postData.contents);
+  if (d.action === "update") {
+    var rows = sheet.getDataRange().getValues();
+    for (var i = 1; i &lt; rows.length; i++) {
+      if (String(rows[i][0]) === String(d.id)) {
+        sheet.getRange(i + 1, 9).setValue(d.status || "جديد");
+        sheet.getRange(i + 1, 10).setValue(d.devNote || "");
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (d.action === "delete") {
+    var rows2 = sheet.getDataRange().getValues();
+    for (var j = 1; j &lt; rows2.length; j++) {
+      if (String(rows2[j][0]) === String(d.id)) { sheet.deleteRow(j + 1); break; }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+  }
+  sheet.appendRow([d.id||("SUG-"+Date.now()), d.day||"", d.date||"", d.time||"", d.name||"", d.org||"", d.category||"", d.text||"", d.status||"جديد", d.devNote||""]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var vals = sheet.getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i &lt; vals.length; i++) {
+    out.push({id:vals[i][0], day:vals[i][1], date:vals[i][2], time:vals[i][3], name:vals[i][4], org:vals[i][5], category:vals[i][6], text:vals[i][7], status:vals[i][8]||"جديد", devNote:vals[i][9]||""});
+  }
+  return ContentService.createTextOutput(JSON.stringify(out.reverse())).setMimeType(ContentService.MimeType.JSON);
+}</div>
+        <button class="btn btn-outline btn-sm" onclick="copyAppsScript()">📋 نسخ كود Google Apps Script</button>
+        <ol start="3" style="padding-right:20px; margin:12px 0; font-size:0.85rem;">
+          <li>اضغط <strong>نشر (Deploy) ← نشر جديد (New deployment) ← تطبيق ويب (Web app)</strong>، واجعل <em>Who has access</em> = <strong>Anyone (أي شخص)</strong> ثم انسخ الرابط الذي ينتهي بـ <code>/exec</code>.</li>
+          <li>ألصق الرابط هنا (وكذلك في متغير <code>SUGGESTIONS_CLOUD_URL</code> بأعلى سكربت <code>index.html</code> و<code>suggestions_admin.html</code> ليعمل مع جميع الزملاء تلقائياً):</li>
+        </ol>
+        <input type="text" id="cloudUrlInput" style="width:100%; padding:10px; border:1.5px solid var(--border); border-radius:9px; font-family:Consolas,monospace; direction:ltr;" placeholder="https://script.google.com/macros/s/...../exec" />
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('cloudModal')">إغلاق</button>
+        <button class="btn btn-primary" onclick="saveCloudUrl()">💾 حفظ الرابط وجلب المقترحات الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHANGE PIN MODAL ===== -->
+  <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('pinModal')">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>🔐 تغيير رمز دخول لوحة المقترحات</h3>
+        <button class="modal-close" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:6px;">الرمز الجديد (أرقام أو حروف):</label>
+        <input type="password" id="newPinInput" style="width:100%; padding:10px; border:1.5px solid var(--border); border-radius:9px; font-family:inherit;" placeholder="أدخل الرمز الجديد..." />
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('pinModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveNewPin()">💾 حفظ الرمز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MANUAL ADD MODAL ===== -->
+  <div id="manualAddModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('manualAddModal')">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>+ تسجيل مقترح تطوير يدوياً</h3>
+        <button class="modal-close" onclick="closeModal('manualAddModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" id="mName" placeholder="اسم صاحب المقترح" style="padding:9px; border:1px solid var(--border); border-radius:9px; font-family:inherit;" />
+          <input type="text" id="mOrg" placeholder="المدرسة / الإدارة التعليمية" style="padding:9px; border:1px solid var(--border); border-radius:9px; font-family:inherit;" />
+          <select id="mCat" style="padding:9px; border:1px solid var(--border); border-radius:9px; font-family:inherit;">
+            <option>إضافة سجل أو نموذج جديد</option>
+            <option>إضافة قرار وزاري أو نشرة</option>
+            <option>تطوير أداة أو حاسبة ذكية</option>
+            <option>تحسين التصميم أو الاستماع الصوتي</option>
+            <option>مقترح عام آخر</option>
+          </select>
+          <textarea id="mText" rows="4" placeholder="نص المقترح..." style="padding:9px; border:1px solid var(--border); border-radius:9px; font-family:inherit;"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('manualAddModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveManualSuggestion()">💾 حفظ بالتوقيت الدقيق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+  <div id="toast" class="toast"></div>
+
+<script>
+// =========================================================================
+// 1. CONFIGURATION (ضع رابط Google Apps Script هنا بعد النشر للربط الدائم)
+// =========================================================================
+const DEFAULT_CLOUD_SYNC_URL = ""; // مثال: "https://script.google.com/macros/s/XXXX/exec"
+const LOCAL_SUG_KEY = "ssd_suggestions_v2";
+const CLOUD_URL_KEY = "ssd_suggestions_cloud_url_v1";
+const ADMIN_PIN_KEY = "ssd_admin_pin_v1";
+const VOICE_KEY = "ssd_voice_v2";
+
+let allSuggestions = [];
+
+function getCloudUrl() {
+  return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_SYNC_URL || "").trim();
+}
+
+// =========================================================================
+// 2. PIN LOCK
+// =========================================================================
+function getSavedPin() {
+  return localStorage.getItem(ADMIN_PIN_KEY) || "2026";
+}
+
+function unlockAdmin() {
+  const val = (document.getElementById("pinInput").value || "").trim();
+  if (val === getSavedPin()) {
+    sessionStorage.setItem("ssd_admin_unlocked", "1");
+    document.getElementById("lockScreen").classList.add("hidden");
+    syncAllSources(false);
+  } else {
+    showToast("❌ الرمز غير صحيح — الرمز الافتراضي 2026");
+  }
+}
+
+function openPinModal() { document.getElementById("pinModal").classList.add("show"); }
+function saveNewPin() {
+  const np = (document.getElementById("newPinInput").value || "").trim();
+  if (np.length < 3) return showToast("أدخل رمزاً من 3 أحرف/أرقام على الأقل");
+  localStorage.setItem(ADMIN_PIN_KEY, np);
+  document.getElementById("newPinInput").value = "";
+  closeModal("pinModal");
+  showToast("✅ تم تحديث رمز الدخول بنجاح");
+}
+
+// =========================================================================
+// 3. DUAL SYNC ENGINE (LOCALSTORAGE + CLOUD APPS SCRIPT + JSON IMPORT)
+// =========================================================================
+function loadLocalSuggestions() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(LOCAL_SUG_KEY) || "[]");
+    return Array.isArray(arr) ? arr.map(x => Object.assign({ status: "جديد", devNote: "", source: "محلي" }, x)) : [];
+  } catch (e) { return []; }
+}
+
+function saveLocalSuggestions(list) {
+  try { localStorage.setItem(LOCAL_SUG_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function mergeSuggestions(localArr, cloudArr) {
+  const map = new Map();
+  localArr.forEach(item => {
+    const id = String(item.id || ("SUG-" + Math.random()));
+    map.set(id, Object.assign({ status: "جديد", devNote: "", source: "محلي" }, item, { id }));
+  });
+  cloudArr.forEach(item => {
+    const id = String(item.id || ("SUG-" + Math.random()));
+    const prev = map.get(id);
+    map.set(id, Object.assign(
+      { status: "جديد", devNote: "" },
+      prev || {},
+      item,
+      { id, source: "سحابي ☁️" }
+    ));
+  });
+  return Array.from(map.values());
+}
+
+async function syncAllSources(showFeedback) {
+  const localArr = loadLocalSuggestions();
+  const url = getCloudUrl();
+  const statusEl = document.getElementById("syncStatusText");
+  const subEl = document.getElementById("syncStatusSub");
+  const btn = document.getElementById("syncNowBtn");
+
+  if (!url) {
+    allSuggestions = localArr;
+    statusEl.textContent = "📡 الاستقبال المحلي نشط (مربوط فورياً بنموذج المقترحات في index.html على نفس المتصفح)";
+    subEl.textContent = "لتلقي المقترحات من هواتف وأجهزة جميع الزملاء تلقائياً عبر الإنترنت، اضغط «☁️ الربط السحابي».";
+    btn.classList.remove("live-on");
+    renderList();
+    if (showFeedback) showToast("🔄 تم تحديث المقترحات المحلية");
+    return;
+  }
+
+  btn.textContent = "⏳ جارٍ المزامنة...";
+  try {
+    const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const cloudArr = await res.json();
+    if (Array.isArray(cloudArr)) {
+      allSuggestions = mergeSuggestions(localArr, cloudArr);
+      saveLocalSuggestions(allSuggestions);
+      statusEl.textContent = `☁️ متصل بالاستقبال السحابي المباشر — آخر تحديث: ${new Date().toLocaleTimeString("ar-EG")}`;
+      subEl.textContent = "تصل مقترحات جميع الزملاء تلقائياً من أي هاتف أو كمبيوتر مع حفظ نسخة في Google Sheets.";
+      btn.classList.add("live-on");
+      if (showFeedback) showToast(`✅ تمت المزامنة السحابية (${allSuggestions.length} مقترح)`);
+    }
+  } catch (e) {
+    allSuggestions = localArr;
+    statusEl.textContent = "⚠️ تعذّر الوصول للرابط السحابي حالياً — يتم عرض المقترحات المحلية المحفوظة";
+    subEl.textContent = "تحقق من اتصال الإنترنت أو من تفعيل صلاحية Anyone في Google Apps Script.";
+    if (showFeedback) showToast("⚠️ تعذّر الاتصال بالسحابة، عُرضت البيانات المحلية");
+  }
+  btn.textContent = "🔄 تحديث الاستقبال";
+  renderList();
+}
+
+async function pushCloudAction(payload) {
+  const url = getCloudUrl();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {}
+}
+
+// Listen for live updates from index.html open in another tab
+window.addEventListener("storage", (ev) => {
+  if (ev.key === LOCAL_SUG_KEY) {
+    syncAllSources(false);
+    showToast("🔔 وصل مقترح جديد الآن!");
+  }
+});
+
+// =========================================================================
+// 4. RENDERING, FILTERING & MANAGEMENT
+// =========================================================================
+function getFilteredSuggestions() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const st = document.getElementById("statusFilter").value;
+  const cat = document.getElementById("catFilter").value;
+  const sort = document.getElementById("sortOrder").value;
+
+  let list = allSuggestions.filter(s => {
+    if (st !== "all" && (s.status || "جديد") !== st) return false;
+    if (cat !== "all" && s.category !== cat) return false;
+    if (q && !(String(s.name) + " " + String(s.org) + " " + String(s.text) + " " + String(s.date) + " " + String(s.day) + " " + String(s.devNote || "")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    const ka = `${a.date || ""} ${a.time || ""}`;
+    const kb = `${b.date || ""} ${b.time || ""}`;
+    return sort === "newest" ? kb.localeCompare(ka) : ka.localeCompare(kb);
+  });
+  return list;
+}
+
+function updateKPIs() {
+  document.getElementById("kpiTotal").textContent = allSuggestions.length;
+  document.getElementById("kpiNew").textContent = allSuggestions.filter(s => (s.status || "جديد") === "جديد").length;
+  document.getElementById("kpiReview").textContent = allSuggestions.filter(s => s.status === "قيد الدراسة").length;
+  document.getElementById("kpiDone").textContent = allSuggestions.filter(s => s.status === "تم التنفيذ").length;
+  const orgs = new Set(allSuggestions.map(s => (s.org || "").trim()).filter(x => x && x !== "غير محدد"));
+  document.getElementById("kpiOrgs").textContent = orgs.size;
+}
+
+function renderList() {
+  updateKPIs();
+  const list = getFilteredSuggestions();
+  document.getElementById("filteredCountLabel").textContent = `المعروض: ${list.length} من ${allSuggestions.length} مقترح`;
+
+  const wrap = document.getElementById("suggestionsList");
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state">
+      <div style="font-size:2.2rem; margin-bottom:8px;">📭</div>
+      <h3 style="color:var(--primary-dark); margin-bottom:6px;">لا توجد مقترحات مطابقة للعرض حالياً</h3>
+      <p style="font-size:0.84rem;">أي مقترح يتم إرساله من منصة «دليل الأخصائي الذكي» سيظهر هنا فوراً باليوم والتاريخ والساعة والدقيقة والثانية.</p>
+    </div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(s => {
+    const st = s.status || "جديد";
+    const stCls = st === "تم التنفيذ" ? "st-done" : st === "قيد الدراسة" ? "st-review" : st === "مؤرشف" ? "st-archived" : "st-new";
+    const stBadge = st === "تم التنفيذ" ? "badge-st-done" : st === "قيد الدراسة" ? "badge-st-review" : st === "مؤرشف" ? "badge-st-archived" : "badge-st-new";
+    const safeId = escapeAttr(s.id);
+    return `
+      <article class="sug-card ${stCls}">
+        <div class="sug-head">
+          <div>
+            <div class="sug-sender">👤 ${escapeHtml(s.name || "أخصائي اجتماعي")}</div>
+            <div class="sug-org">🏫 ${escapeHtml(s.org || "غير محدد")}</div>
+          </div>
+          <div class="sug-badges">
+            <span class="badge ${stBadge}">${escapeHtml(st)}</span>
+            <span class="badge badge-cat">${escapeHtml(s.category || "عام")}</span>
+            <span class="badge badge-src">${escapeHtml(s.source || "محلي")}</span>
+            <span class="badge badge-time">🕒 ${escapeHtml(s.day || "")} | ${escapeHtml(s.date || "")} | ${escapeHtml(s.time || "")}</span>
+          </div>
+        </div>
+        <div class="sug-body">${escapeHtml(s.text)}</div>
+        <div class="sug-controls">
+          <div class="note-row">
+            <select onchange="updateStatus('${safeId}', this.value)" style="padding:7px 9px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-size:0.8rem; font-weight:700;">
+              <option value="جديد" ${st==="جديد"?"selected":""}>🆕 جديد</option>
+              <option value="قيد الدراسة" ${st==="قيد الدراسة"?"selected":""}>🔎 قيد الدراسة</option>
+              <option value="تم التنفيذ" ${st==="تم التنفيذ"?"selected":""}>✅ تم التنفيذ</option>
+              <option value="مؤرشف" ${st==="مؤرشف"?"selected":""}>📦 مؤرشف</option>
+            </select>
+            <input type="text" id="note_${safeId}" value="${escapeAttr(s.devNote || "")}" placeholder="أضف ملاحظة المطور أو ما تم اتخاذه..." onkeydown="if(event.key==='Enter') saveNote('${safeId}')" />
+            <button class="btn btn-outline btn-sm" onclick="saveNote('${safeId}')">💾 حفظ الملاحظة</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="speakSuggestion('${safeId}')">🔊 استماع</button>
+            <button class="btn btn-gold btn-sm" onclick="printSingleSuggestion('${safeId}')">🖨️ طباعة</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSuggestion('${safeId}')">🗑️ حذف</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updateStatus(id, newStatus) {
+  const item = allSuggestions.find(x => String(x.id) === String(id));
+  if (!item) return;
+  item.status = newStatus;
+  saveLocalSuggestions(allSuggestions);
+  pushCloudAction({ action: "update", id: item.id, status: item.status, devNote: item.devNote || "" });
+  renderList();
+  showToast(`✅ تم تحديث الحالة إلى: ${newStatus}`);
+}
+
+function saveNote(id) {
+  const item = allSuggestions.find(x => String(x.id) === String(id));
+  if (!item) return;
+  const inp = document.getElementById("note_" + id);
+  item.devNote = (inp ? inp.value : "").trim();
+  saveLocalSuggestions(allSuggestions);
+  pushCloudAction({ action: "update", id: item.id, status: item.status || "جديد", devNote: item.devNote });
+  showToast("💾 تم حفظ ملاحظة المطور");
+}
+
+function deleteSuggestion(id) {
+  if (!confirm("هل تريد حذف هذا المقترح نهائياً؟")) return;
+  allSuggestions = allSuggestions.filter(x => String(x.id) !== String(id));
+  saveLocalSuggestions(allSuggestions);
+  pushCloudAction({ action: "delete", id });
+  renderList();
+  showToast("🗑️ تم حذف المقترح");
+}
+
+// =========================================================================
+// 5. MANUAL ADD & IMPORT & CLOUD SETTINGS
+// =========================================================================
+function openCloudModal() {
+  document.getElementById("cloudUrlInput").value = getCloudUrl();
+  document.getElementById("cloudModal").classList.add("show");
+}
+
+function copyAppsScript() {
+  const txt = document.getElementById("appsScriptCode").textContent;
+  navigator.clipboard?.writeText(txt);
+  showToast("📋 تم نسخ كود Google Apps Script");
+}
+
+function saveCloudUrl() {
+  const u = (document.getElementById("cloudUrlInput").value || "").trim();
+  localStorage.setItem(CLOUD_URL_KEY, u);
+  closeModal("cloudModal");
+  syncAllSources(true);
+}
+
+function openManualAddModal() { document.getElementById("manualAddModal").classList.add("show"); }
+
+function saveManualSuggestion() {
+  const txt = (document.getElementById("mText").value || "").trim();
+  if (!txt) return showToast("اكتب نص المقترح أولاً");
+  const now = new Date();
+  const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const pad = n => String(n).padStart(2, "0");
+  const entry = {
+    id: "SUG-" + Date.now(),
+    day: days[now.getDay()],
+    date: `${now.getFullYear()}/${pad(now.getMonth()+1)}/${pad(now.getDate())}`,
+    time: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
+    name: (document.getElementById("mName").value || "أخصائي اجتماعي").trim(),
+    org: (document.getElementById("mOrg").value || "غير محدد").trim(),
+    category: document.getElementById("mCat").value,
+    text: txt,
+    status: "جديد",
+    devNote: "",
+    source: "تسجيل يدوي"
+  };
+  allSuggestions.unshift(entry);
+  saveLocalSuggestions(allSuggestions);
+  pushCloudAction(entry);
+  document.getElementById("mText").value = "";
+  closeModal("manualAddModal");
+  renderList();
+  showToast(`✅ تم التسجيل (${entry.day} ${entry.date} - ${entry.time})`);
+}
+
+function importSuggestionsJson(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed)) throw new Error("صيغة غير صالحة");
+      const imported = parsed.map(x => Object.assign({ status: "جديد", devNote: "", source: "مستورد 📥" }, x));
+      allSuggestions = mergeSuggestions(allSuggestions, imported);
+      saveLocalSuggestions(allSuggestions);
+      renderList();
+      showToast(`✅ تم استيراد ودمج ${imported.length} مقترح بنجاح بدون تكرار`);
+    } catch (e) {
+      showToast("❌ تعذّر قراءة ملف JSON");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+  ev.target.value = "";
+}
+
+// =========================================================================
+// 6. VOICE, PRINT & EXPORTS (EXCEL CSV / WORD / TXT / JSON)
+// =========================================================================
+function speakSuggestion(id) {
+  const s = allSuggestions.find(x => String(x.id) === String(id));
+  if (!s || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  let voiceCfg = { profile: "male_smooth", rate: 1.0 };
+  try { voiceCfg = Object.assign(voiceCfg, JSON.parse(localStorage.getItem(VOICE_KEY) || "{}")); } catch (e) {}
+  const utt = new SpeechSynthesisUtterance(`مقترح من ${s.name}، بتاريخ ${s.day} ${s.date}، الساعة ${s.time}. المجال: ${s.category}. نص المقترح: ${s.text}`);
+  utt.lang = "ar-EG";
+  utt.rate = voiceCfg.rate || 1.0;
+  utt.pitch = voiceCfg.profile === "female_calm" ? 1.12 : voiceCfg.profile === "male_deep" ? 0.72 : 0.88;
+  window.speechSynthesis.speak(utt);
+  showToast("🔊 جارٍ قراءة المقترح صوتياً...");
+}
+
+function buildReportTableHtml(list) {
+  return `<table>
+    <tr><th>م</th><th>اليوم والتاريخ والتوقيت</th><th>الاسم والجهة</th><th>المجال</th><th>تفاصيل المقترح</th><th>الحالة وملاحظة المطور</th></tr>
+    ${list.map((s, i) => `<tr>
+      <td>${i+1}</td>
+      <td>${escapeHtml(s.day)}<br/>${escapeHtml(s.date)}<br/><strong>${escapeHtml(s.time)}</strong></td>
+      <td><strong>${escapeHtml(s.name)}</strong><br/>${escapeHtml(s.org)}</td>
+      <td>${escapeHtml(s.category)}</td>
+      <td>${escapeHtml(s.text)}</td>
+      <td><strong>${escapeHtml(s.status || "جديد")}</strong>${s.devNote ? "<br/>" + escapeHtml(s.devNote) : ""}</td>
+    </tr>`).join("")}
+  </table>`;
+}
+
+function printReportHtml(title, bodyHtml) {
+  const today = new Date().toLocaleDateString("ar-EG", { year:"numeric", month:"long", day:"numeric" });
+  document.getElementById("printArea").innerHTML = `
+    <div class="p-head">
+      <div><strong>منصة دليل الأخصائي الذكي</strong><br/>التربية الاجتماعية والاتحادات الطلابية</div>
+      <div style="text-align:left; font-size:12px;"><strong>سجل مقترحات التطوير</strong><br/>تاريخ الطباعة: ${today}</div>
+    </div>
+    <div class="p-title">${title}</div>
+    ${bodyHtml}
+    <div class="p-foot">
+      <div>مطور المنصة: أ. ياسر محمد السيد السيد<br/>مسؤول الاتحادات الطلابية</div>
+      <div>التوقيع والاعتماد<br/>........................</div>
+    </div>
+  `;
+  setTimeout(() => window.print(), 120);
+}
+
+function printAllFiltered() {
+  const list = getFilteredSuggestions();
+  if (!list.length) return showToast("لا توجد مقترحات للطباعة");
+  printReportHtml(`تقرير مقترحات تطوير المنصة (${list.length} مقترح)`, buildReportTableHtml(list));
+}
+
+function printSingleSuggestion(id) {
+  const s = allSuggestions.find(x => String(x.id) === String(id));
+  if (s) printReportHtml(`بطاقة مقترح تطوير — ${s.id}`, buildReportTableHtml([s]));
+}
+
+function downloadBlob(content, mime, filename) {
+  const blob = new Blob(["\ufeff", content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportExcelCsv() {
+  const list = getFilteredSuggestions();
+  if (!list.length) return showToast("لا توجد بيانات للتصدير");
+  const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+  const headers = ["المعرف","اليوم","التاريخ","الساعة والثانية","الاسم","المدرسة/الإدارة","المجال","المقترح","الحالة","ملاحظة المطور"];
+  const rows = list.map(s => [s.id, s.day, s.date, s.time, s.name, s.org, s.category, s.text, s.status||"جديد", s.devNote||""].map(esc).join(","));
+  downloadBlob([headers.map(esc).join(","), ...rows].join("\n"), "text/csv;charset=utf-8", `suggestions_report_${new Date().toISOString().slice(0,10)}.csv`);
+  showToast("📊 تم تصدير ملف Excel (CSV) بنجاح");
+}
+
+function exportWordReport() {
+  const list = getFilteredSuggestions();
+  if (!list.length) return showToast("لا توجد بيانات للتصدير");
+  const doc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Arial,Tahoma;direction:rtl;padding:20px;}h2{color:#0f4c3a;text-align:center;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #333;padding:6px;text-align:right;}th{background:#e7f2ee;}</style></head><body><h2>تقرير مقترحات تطوير منصة دليل الأخصائي الذكي</h2>${buildReportTableHtml(list)}</body></html>`;
+  downloadBlob(doc, "application/msword;charset=utf-8", `suggestions_report_${new Date().toISOString().slice(0,10)}.doc`);
+  showToast("📄 تم تصدير ملف Word بنجاح");
+}
+
+function exportTxtFile() {
+  const list = getFilteredSuggestions();
+  if (!list.length) return showToast("لا توجد بيانات للتصدير");
+  const txt = "=== سجل مقترحات تطوير منصة دليل الأخصائي الذكي ===\n\n" + list.map((s, i) =>
+    `${i+1}) [${s.day} | ${s.date} | ${s.time}] — الحالة: ${s.status||"جديد"}\nالاسم: ${s.name} — الجهة: ${s.org}\nالمجال: ${s.category}\nالمقترح: ${s.text}${s.devNote ? "\nملاحظة المطور: " + s.devNote : ""}\n----------------------------------------`
+  ).join("\n");
+  downloadBlob(txt, "text/plain;charset=utf-8", `suggestions_log_${new Date().toISOString().slice(0,10)}.txt`);
+  showToast("📝 تم تصدير الملف النصي المستقل");
+}
+
+function exportJsonBackup() {
+  if (!allSuggestions.length) return showToast("لا توجد بيانات للتصدير");
+  downloadBlob(JSON.stringify(allSuggestions, null, 2), "application/json;charset=utf-8", `suggestions_backup_${new Date().toISOString().slice(0,10)}.json`);
+  showToast("💾 تم تنزيل النسخة الاحتياطية JSON");
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2800);
+}
+function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (sessionStorage.getItem("ssd_admin_unlocked") === "1") {
+    document.getElementById("lockScreen").classList.add("hidden");
+    syncAllSources(false);
+  }
+});
+</script>
+</body>
+</html>
