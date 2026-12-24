@@ -601,7 +601,7 @@ function doGet() {
 // =========================================================================
 // 1. CONFIGURATION (ضع رابط Google Apps Script هنا بعد النشر للربط الدائم)
 // =========================================================================
-const DEFAULT_CLOUD_SYNC_URL = ""; // مثال: "https://script.google.com/macros/s/XXXX/exec"
+const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbxyA6NrEHD-aFGG15AhRqwVAwEX98ZKJffh7B7s-zL7IZIiFBm6iX03EGp6mMUhvoQKig/exec";
 const LOCAL_SUG_KEY = "ssd_suggestions_v2";
 const CLOUD_URL_KEY = "ssd_suggestions_cloud_url_v1";
 const ADMIN_PIN_KEY = "ssd_admin_pin_v1";
@@ -626,6 +626,7 @@ function unlockAdmin() {
     sessionStorage.setItem("ssd_admin_unlocked", "1");
     document.getElementById("lockScreen").classList.add("hidden");
     syncAllSources(false);
+    startAutoSync();
   } else {
     showToast("❌ الرمز غير صحيح — الرمز الافتراضي 2026");
   }
@@ -1038,10 +1039,21 @@ function showToast(msg) {
 function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
 
+let _autoSyncInterval = null;
+function startAutoSync() {
+  if (_autoSyncInterval) clearInterval(_autoSyncInterval);
+  _autoSyncInterval = setInterval(() => {
+    if (!document.hidden && document.getElementById("lockScreen").classList.contains("hidden")) {
+      syncAllSources(false);
+    }
+  }, 45000);
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   if (sessionStorage.getItem("ssd_admin_unlocked") === "1") {
     document.getElementById("lockScreen").classList.add("hidden");
     syncAllSources(false);
+    startAutoSync();
   }
 });
 </script>
