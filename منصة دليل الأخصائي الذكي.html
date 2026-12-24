@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة دليل الأخصائي الذكي | التربية الاجتماعية والاتحادات الطلابية 2026/2027</title>
+
+  <!-- Google Fonts: Cairo, Tajawal, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              light: '#1B3E60',
+              dark: '#091A2B'
+            },
+            emeraldOfficial: {
+              DEFAULT: '#0D6E5C',
+              light: '#13917A',
+              dark: '#084D40'
+            },
+            goldWarm: {
+              DEFAULT: '#C9A227',
+              light: '#E3BE4B',
+              dark: '#9E7D17'
+            },
+            softBg: '#F4F7FA'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style id="dalil-main-styles">
+    * {
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F4F7FA;
+      color: #1E293B;
+      padding-bottom: 100px;
+    }
+
+    html.dark body {
+      background-color: #0B1320;
+      color: #E2E8F0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 41, 66, 0.25);
+      border-radius: 999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(201, 162, 39, 0.35);
+    }
+
+    /* Gemini Star Glow */
+    @keyframes geminiPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(66, 133, 244, 0.65)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 10px rgba(155, 114, 203, 0.9)); transform: scale(1.06); }
+    }
+    .gemini-glow {
+      animation: geminiPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Smooth Tab Transition */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gemini Sidebar Toggle Icon Morph (Hover or Open) */
+    #gemini-sidebar-toggle.gemini-sidebar-active #icon-gemini-default {
+      opacity: 0 !important;
+      transform: scale(0.75) !important;
+    }
+    #gemini-sidebar-toggle.gemini-sidebar-active #icon-gemini-sidebar {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+    }
+
+    /* Official Print Styling - Clean & Guaranteed Output */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        height: auto !important;
+        width: 100% !important;
+      }
+      body > *:not(#official-print-sheet) {
+        display: none !important;
+      }
+      #official-print-sheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 16px 20px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        direction: rtl !important;
+        font-family: 'Cairo', 'Amiri', sans-serif !important;
+      }
+      #official-print-sheet * {
+        color: #000000 !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #official-print-sheet .no-print {
+        display: none !important;
+      }
+      #official-print-sheet .print-sheet-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        border-bottom: 2px solid #0F2942 !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 18px !important;
+      }
+      #official-print-sheet table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        margin: 12px 0 !important;
+      }
+      #official-print-sheet th, #official-print-sheet td {
+        border: 1px solid #334155 !important;
+        padding: 7px 10px !important;
+        text-align: right !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-goldWarm/30 selection:text-navy dark:selection:text-white">
+
+  <!-- Dedicated Official Print Sheet (Visible Only When Printing) -->
+  <div id="official-print-sheet" class="hidden"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 left-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 min-h-[64px] bg-navy text-white shadow-lg border-b-2 border-goldWarm/70 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchTab('records')">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emeraldOfficial to-navy-light border border-goldWarm/60 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-6 h-6 text-goldWarm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight text-white truncate">
+              دليل الأخصائي الذكي
+            </h1>
+            <p class="text-[10px] sm:text-xs text-goldWarm/90 font-medium truncate">
+              التربية الاجتماعية والاتحادات الطلابية • 2026 / 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Search (Desktop) -->
+        <div class="hidden md:block flex-1 max-w-md relative">
+          <input id="global-search-input" type="text" placeholder="ابحث في القرارات، السجلات، الإذاعات..."
+            class="w-full bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-slate-300 focus:placeholder-slate-400 rounded-xl py-2 pr-10 pl-4 text-sm border border-white/20 focus:border-goldWarm outline-none transition-all" />
+          <svg class="w-4 h-4 text-goldWarm absolute right-3.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Mobile Search Toggle -->
+          <button onclick="toggleMobileSearch()" title="بحث شامل" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-goldWarm transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </button>
+          <!-- Smart Print Button -->
+          <button onclick="smartPrint()" title="طباعة رسمية" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span class="hidden sm:inline">طباعة</span>
+          </button>
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" id="dark-mode-btn" title="تبديل الوضع الليلي" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-goldWarm transition">
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div id="mobile-search-box" class="hidden md:hidden mt-2.5 pb-1 relative">
+        <input id="mobile-search-input" type="text" placeholder="ابحث في القرارات، السجلات، الإذاعات..."
+          class="w-full bg-white text-slate-900 placeholder-slate-400 rounded-xl py-2 pr-10 pl-4 text-sm border border-goldWarm outline-none" />
+        <svg class="w-4 h-4 text-navy absolute right-3.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Global Search Dropdown Results -->
+    <div id="global-search-results" class="hidden max-w-3xl mx-auto px-3 pb-3">
+      <div class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto p-2 space-y-1">
+        <div id="global-search-list"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Official Print Header (Only visible when printing) -->
+  <div class="print-header-official hidden px-4 pt-2 text-sm font-bold text-navy">
+    <div>
+      <p>وزارة التربية والتعليم والتعليم الفني</p>
+      <p>توجيه التربية الاجتماعية والاتحادات الطلابية</p>
+    </div>
+    <div class="text-center">
+      <p class="text-base">منصة دليل الأخصائي الذكي</p>
+      <p class="text-xs font-normal">العام الدراسي 2026 / 2027</p>
+    </div>
+    <div class="text-left">
+      <p id="print-date-stamp"></p>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 pb-8">
+
+    <!-- ==================== TAB 1: السجلات ==================== -->
+    <section id="tab-records" class="tab-pane active space-y-5">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-l from-navy via-navy-light to-emeraldOfficial text-white p-5 sm:p-6 shadow-md border border-goldWarm/30 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldWarm/20 text-goldWarm border border-goldWarm/40 text-xs font-bold mb-2">
+              الموضوع المحوري 2026/2027: الاتحادات الطلابية وطالب عالمي متجذر
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">السجلات الرسمية والأدلة المهنية</h2>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl">
+              مكتبة متكاملة لسجلات الاتحادات الطلابية، مجالس الأمناء، مجلس إدارة المدرسة، ملفات الخدمة الفردية الأربعة، الإرشاد الجمعي، وموسوعة أدلة مكتب مستشار التربية الاجتماعية.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="bg-white/10 backdrop-blur px-3.5 py-2 rounded-xl text-center border border-white/15">
+              <div class="text-lg font-extrabold text-goldWarm">6</div>
+              <div class="text-[11px] text-slate-200">أقسام رئيسية</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur px-3.5 py-2 rounded-xl text-center border border-white/15">
+              <div class="text-lg font-extrabold text-goldWarm">22+</div>
+              <div class="text-[11px] text-slate-200">دليل وسجل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Sub-Filters -->
+      <div id="records-filters" class="flex items-center gap-2 overflow-x-auto pb-2 no-print">
+        <button onclick="filterRecords('all')" data-cat="all" class="rec-filter-btn active-filter shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow">الكل</button>
+        <button onclick="filterRecords('unions')" data-cat="unions" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">الاتحادات والريادة</button>
+        <button onclick="filterRecords('trustees')" data-cat="trustees" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">مجلس الأمناء (4 لجان)</button>
+        <button onclick="filterRecords('board')" data-cat="board" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">مجلس إدارة المدرسة</button>
+        <button onclick="filterRecords('casework')" data-cat="casework" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">الخدمة الفردية (4 نماذج)</button>
+        <button onclick="filterRecords('guidance')" data-cat="guidance" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">الإرشاد والبرامج</button>
+        <button onclick="filterRecords('encyclopedia')" data-cat="encyclopedia" class="rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial">موسوعة الأدلة (22)</button>
+      </div>
+
+      <!-- Records Grid -->
+      <div id="records-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: القرارات الوزارية ==================== -->
+    <section id="tab-decrees" class="tab-pane space-y-5">
+      <div class="rounded-2xl bg-gradient-to-l from-emeraldOfficial to-navy text-white p-5 sm:p-6 shadow-md border border-goldWarm/30">
+        <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+          <svg class="w-6 h-6 text-goldWarm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+          </svg>
+          المكتبة التشريعية والقرارات الوزارية (16 قراراً ونشرة)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 mt-1">
+          جميع القرارات الوزارية والنشرات والكتب الدورية المنظمة لعمل التربية الاجتماعية والاتحادات الطلابية محدثة للعام الدراسي 2026 / 2027.
+        </p>
+      </div>
+
+      <!-- Search & Filter Bar for Decrees -->
+      <div class="flex flex-col sm:flex-row gap-3 no-print">
+        <div class="relative flex-1">
+          <input id="decree-search" type="text" oninput="renderDecrees()" placeholder="ابحث برقم القرار أو الموضوع (مثال: 62، 150، التنمر، المصروفات، 142)..."
+            class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pr-10 pl-4 text-sm focus:border-emeraldOfficial outline-none shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <select id="decree-cat-filter" onchange="renderDecrees()" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-emeraldOfficial outline-none shadow-sm">
+          <option value="all">جميع التصنيفات (16)</option>
+          <option value="اتحادات ومجالس">اتحادات ومجالس</option>
+          <option value="انضباط وسلوك">انضباط وسلوك</option>
+          <option value="تقييم ومصروفات">تقييم ومصروفات</option>
+          <option value="أنشطة ورحلات">أنشطة ورحلات</option>
+          <option value="لوائح وتنظيم">لوائح وتنظيم</option>
+        </select>
+      </div>
+
+      <!-- Decrees Grid -->
+      <div id="decrees-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: الحقيبة والأدوات الذكية ==================== -->
+    <section id="tab-toolkit" class="tab-pane space-y-5">
+      <div class="rounded-2xl bg-gradient-to-l from-navy to-emeraldOfficial-dark text-white p-5 sm:p-6 shadow-md border border-goldWarm/30">
+        <h2 class="text-xl sm:text-2xl font-extrabold">الحقيبة والأدوات الذكية للأخصائي</h2>
+        <p class="text-xs sm:text-sm text-slate-200 mt-1">
+          6 أدوات عملية يومية: حاسبة الميزانية، موسوعة الإذاعات، حاسبة المبادرات، المسابقات والرائد المثالي، مُنشئ النماذج الرسمية، ومفكرة المهام.
+        </p>
+      </div>
+
+      <!-- Toolkit Sub-Navigation Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 no-print">
+        <button onclick="switchTool('budget')" data-tool="budget" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow">1. حاسبة الميزانية</button>
+        <button onclick="switchTool('radio')" data-tool="radio" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">2. موسوعة الإذاعات</button>
+        <button onclick="switchTool('initiatives')" data-tool="initiatives" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">3. المبادرات والتقييم</button>
+        <button onclick="switchTool('competitions')" data-tool="competitions" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">4. المسابقات والبنك</button>
+        <button onclick="switchTool('forms')" data-tool="forms" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">5. مُنشئ النماذج</button>
+        <button onclick="switchTool('tasks')" data-tool="tasks" class="tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">6. مفكرة المهام</button>
+      </div>
+
+      <!-- Tool 1: Budget Calculator (Article 67 - Decree 62) -->
+      <div id="tool-budget" class="tool-pane bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">حاسبة توزيع ميزانية الاتحادات الطلابية (المادة 67 — القرار 62)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أدخل إجمالي حصيلة الاتحادات بالمدرسة ليتم التوزيع القانوني تلقائياً مع إمكانية طباعة مذكرة الموازنة.</p>
+          </div>
+          <button onclick="printBudgetMemo()" class="no-print px-4 py-2 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow transition">طباعة مذكرة الموازنة</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
+          <div>
+            <label class="block text-xs font-bold mb-1.5">إجمالي الحصيلة (بالجنيه المصري)</label>
+            <input id="budget-total" type="number" min="0" value="5000" oninput="calculateBudget()"
+              class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-base font-extrabold text-navy dark:text-goldWarm outline-none focus:border-emeraldOfficial" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">اسم المدرسة (للطباعة)</label>
+            <input id="budget-school" type="text" placeholder="مثال: مدرسة يوسف الصديق الثانوية" oninput="saveAppState()"
+              class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emeraldOfficial" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">الإدارة التعليمية</label>
+            <input id="budget-admin" type="text" value="إدارة يوسف الصديق التعليمية" oninput="saveAppState()"
+              class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emeraldOfficial" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right border-collapse">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="p-3 rounded-tr-xl">البند القانوني (المادة 67)</th>
+                <th class="p-3 text-center">النسبة</th>
+                <th class="p-3 text-center rounded-tl-xl">المبلغ المخصص (جنيه)</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tool 2: Radio Broadcasts Encyclopedia -->
+      <div id="tool-radio" class="tool-pane hidden space-y-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">موسوعة الإذاعات المدرسية الشاملة (4 مجلدات — أكثر من 350 إذاعة)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">إعداد أ. شعبان مرزوق عبد العزيز (مطرطارس / سنورس / الفيوم) • فهرس المجلدات + 15 نصاً إذاعياً كاملاً جاهزاً للنسخ والطباعة.</p>
+            </div>
+          </div>
+
+          <!-- 4 Volumes Overview -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-emeraldOfficial">المجلد الأول (95 إذاعة)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">القيم الدينية، الأخلاق، بر الوالدين، فضل المعلم، بداية العام الدراسي، أصدقاء بيت العائلة.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-emeraldOfficial">المجلد الثاني (90 إذاعة)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">الانضباط المدرسي، مواجهة التنمر، العنف المدرسي، السلوك الإيجابي، الغش في الامتحانات.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-emeraldOfficial">المجلد الثالث (85 إذاعة)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">الانتماء الوطني، نصر أكتوبر، محاربة الشائعات، الإدمان والتدخين، الشراكة المجتمعية.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-emeraldOfficial">المجلد الرابع (85 إذاعة)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">التحول الرقمي، الذكاء الاصطناعي، الموهوبين، التخطيط للنجاح، البيئة والتغيرات المناخية.</p>
+            </div>
+          </div>
+
+          <input id="radio-search" type="text" oninput="renderRadios()" placeholder="ابحث في الـ 15 إذاعة الكاملة الجاهزة للطباعة (مثال: التنمر، الشائعات، المعلم، التحول الرقمي)..."
+            class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emeraldOfficial" />
+
+          <div id="radio-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Tool 3: Initiatives & Self-Evaluation Calculator -->
+      <div id="tool-initiatives" class="tool-pane hidden space-y-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">مركز المبادرات المدرسية + حاسبة التقييم الذاتي (50 درجة)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">خطوات المبادرة الست (أ. كمال عزاز) + التقييم الذاتي الفوري + أوراق عمل بيت العائلة ومناهضة التدخين.</p>
+            </div>
+            <button onclick="printInitiativeEval()" class="no-print px-4 py-2 rounded-xl bg-emeraldOfficial text-white text-xs font-bold shadow">طباعة استمارة التقييم</button>
+          </div>
+
+          <!-- 6 Steps of School Initiative -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">1</div>
+              <div class="text-xs font-bold">رصد المشكلة والفكرة</div>
+            </div>
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">2</div>
+              <div class="text-xs font-bold">تحديد الأهداف والفئة</div>
+            </div>
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">3</div>
+              <div class="text-xs font-bold">تشكيل فريق العمل</div>
+            </div>
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">4</div>
+              <div class="text-xs font-bold">الخطة والجدول الزمني</div>
+            </div>
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">5</div>
+              <div class="text-xs font-bold">التنفيذ والتوثيق</div>
+            </div>
+            <div class="p-3 rounded-xl bg-navy/5 dark:bg-slate-900 border border-navy/15 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-navy text-goldWarm font-bold text-xs flex items-center justify-center mb-1">6</div>
+              <div class="text-xs font-bold">قياس الأثر والاستدامة</div>
+            </div>
+          </div>
+
+          <!-- Score Summary Bar -->
+          <div class="p-4 rounded-2xl bg-gradient-to-l from-navy to-emeraldOfficial text-white flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-200">إجمالي درجة التقييم الذاتي للمبادرة</div>
+              <div class="text-2xl font-black text-goldWarm"><span id="init-score">40</span> / 50 درجة (<span id="init-percent">80%</span>)</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-200">التقدير العام</div>
+              <div id="init-grade" class="text-lg font-extrabold bg-white/15 px-4 py-1 rounded-xl">ممتازة وقابلة للتعميم</div>
+            </div>
+          </div>
+
+          <!-- 10 Criteria Sliders -->
+          <div id="initiative-criteria-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <!-- Worksheets Quick Open -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700">
+            <button onclick="openWorksheet('family_house')" class="p-4 rounded-xl bg-softBg dark:bg-slate-900 border border-emeraldOfficial/30 hover:border-emeraldOfficial text-right transition flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-navy dark:text-goldWarm">ورقة عمل جماعة أصدقاء بيت العائلة المصرية</div>
+                <div class="text-xs text-slate-500 mt-0.5">الأهداف، التشكيل، الأنشطة، وقيم المواطنة والوحدة الوطنية</div>
+              </div>
+              <span class="text-emeraldOfficial font-bold text-xs">عرض ←</span>
+            </button>
+            <button onclick="openWorksheet('anti_smoking')" class="p-4 rounded-xl bg-softBg dark:bg-slate-900 border border-emeraldOfficial/30 hover:border-emeraldOfficial text-right transition flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-navy dark:text-goldWarm">ورقة عمل جماعة مناهضة التدخين والمخدرات (5 أنشطة)</div>
+                <div class="text-xs text-slate-500 mt-0.5">خطة التوعية، الخط الساخن 16023، والأنشطة الوقائية الخمسة</div>
+              </div>
+              <span class="text-emeraldOfficial font-bold text-xs">عرض ←</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 4: Competitions & Knowledge Bank -->
+      <div id="tool-competitions" class="tool-pane hidden space-y-5">
+        <!-- Ideal Leader Calculator (100 pts) -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">مسابقة الرائد المثالي (معلم الفصل) 2026/2027 — حاسبة التقييم (100 درجة)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">الحوافز المالية: من 2100 إلى 2500 جنيه للمراكز الأولى • التقييم عبر 8 معايير رسمية.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-1.5 rounded-xl bg-navy text-goldWarm font-black text-base"><span id="leader-total">85</span> / 100</div>
+              <button onclick="printLeaderEval()" class="no-print px-3.5 py-2 rounded-xl bg-emeraldOfficial text-white text-xs font-bold">طباعة</button>
+            </div>
+          </div>
+          <div id="leader-criteria-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Anti-Smoking 16 Q&A -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-3">
+          <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">سؤال وجواب لمسابقة مناهضة التدخين والمخدرات (16 سؤالاً)</h3>
+          <div id="smoking-qa-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- General Knowledge Quiz -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">بنك المعلومات العامة + اختبار تفاعلي سريع (Quiz)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">جسم الإنسان، الجغرافيا، الكواكب، الحيوانات، النباتات، التاريخ، الكيمياء، علم النفس.</p>
+            </div>
+            <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-emeraldOfficial/15 text-emeraldOfficial font-bold text-xs">النقاط: 0</span>
+          </div>
+          <div id="quiz-container" class="p-4 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Tool 5: Official Forms Generator -->
+      <div id="tool-forms" class="tool-pane hidden space-y-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">مُنشئ النماذج الرسمية الجاهزة للطباعة الفورية</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
+            <div>
+              <label class="block text-xs font-bold mb-1">اختر النموذج الرسمي</label>
+              <select id="form-type-select" onchange="renderFormPreview()" class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                <option value="election">محضر انتخاب المكتب التنفيذي (فصل / مدرسة)</option>
+                <option value="finance">مذكرة مالية لرحلة أو مشروع مدرسي</option>
+                <option value="discipline_case">نموذج (1) دراسة حالة — قرار 150 لسنة 2024</option>
+                <option value="discipline_committee">نموذج (2) محضر لجنة الحماية المدرسية — قرار 150</option>
+                <option value="discipline_notice">نموذج (3) إشعار ولي أمر وإقرار — قرار 150</option>
+                <option value="phenomenon">خطة عمل بحث ظاهرة اجتماعية خطوة بخطوة</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">الإدارة التعليمية</label>
+              <input id="form-admin" type="text" value="إدارة يوسف الصديق التعليمية" oninput="renderFormPreview()" class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">اسم المدرسة</label>
+              <input id="form-school" type="text" value="مدرسة .............................." oninput="renderFormPreview()" class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm outline-none" />
+            </div>
+          </div>
+
+          <div id="form-preview-box" class="p-6 rounded-2xl bg-white text-slate-900 border-2 border-navy/20 shadow-inner font-amiri text-base leading-relaxed"></div>
+
+          <div class="flex justify-end gap-2 no-print">
+            <button onclick="copyFormText()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold">نسخ النص</button>
+            <button onclick="printGeneratedForm()" class="px-5 py-2 rounded-xl bg-emeraldOfficial text-white text-xs font-bold shadow">طباعة النموذج الآن</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 6: Daily Tasks Notebook -->
+      <div id="tool-tasks" class="tool-pane hidden space-y-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 class="text-lg font-extrabold text-navy dark:text-goldWarm">مفكرة مهام الأخصائي اليومية (حفظ تلقائي)</h3>
+          <div class="flex gap-2">
+            <input id="new-task-input" type="text" placeholder="أضف مهمة جديدة (مثال: عقد اجتماع المكتب التنفيذي الأسبوع الأول)..."
+              onkeydown="if(event.key==='Enter') addTask()"
+              class="flex-1 bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emeraldOfficial" />
+            <button onclick="addTask()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow">إضافة</button>
+          </div>
+          <div id="tasks-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: المساعد الذكي Gemini ==================== -->
+    <section id="tab-gemini" class="tab-pane space-y-4">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-md border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col">
+        <!-- Standard Gemini Chat Header -->
+        <div class="bg-gradient-to-l from-navy via-[#172554] to-emeraldOfficial-dark text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Interactive Gemini Sidebar Button (Gemini Star -> Screen with Sidebar on Hover/Click) -->
+            <button id="gemini-sidebar-toggle" onclick="toggleGeminiSidebar()" title="عرض سجل المحادثات"
+              class="group relative w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur flex items-center justify-center border border-white/25 shrink-0 transition-all duration-300 cursor-pointer">
+              <svg id="icon-gemini-default" class="w-7 h-7 gemini-glow transition-all duration-300 group-hover:opacity-0 group-hover:scale-75" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="geminiGradMain" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4285F4"/>
+                    <stop offset="50%" stop-color="#9B72CB"/>
+                    <stop offset="100%" stop-color="#D96570"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGradMain)"/>
+              </svg>
+              <svg id="icon-gemini-sidebar" class="w-6 h-6 text-goldWarm absolute transition-all duration-300 opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="13.5" height="16" rx="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.5 6.5h4.5a2 2 0 012 2v7a2 2 0 01-2 2h-4.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201,162,39,0.28)"/>
+                <path d="M11 10l2 2-2 2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="5.5" y1="9" x2="8.5" y2="9" stroke-linecap="round"/>
+                <line x1="5.5" y1="13" x2="8" y2="13" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-extrabold truncate">Gemini — المساعد الذكي</h2>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="gemini-active-chat-label" class="text-[11px] sm:text-xs text-emerald-200 font-semibold truncate">متصل بقاعدة بيانات المنصة</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="startNewChat()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+              محادثة جديدة
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Workspace with Collapsible Conversations Sidebar -->
+        <div class="relative flex min-h-[540px] max-h-[72vh] bg-softBg/60 dark:bg-slate-900/50 overflow-hidden">
+          <!-- Conversations Sidebar -->
+          <aside id="gemini-sidebar" class="hidden w-72 max-w-[85%] shrink-0 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-700 flex-col z-20 absolute md:static inset-y-0 right-0 shadow-xl md:shadow-none">
+            <div class="p-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-navy dark:text-goldWarm">سجل المحادثات المحفوظة</span>
+              <button onclick="toggleGeminiSidebar(false)" class="md:hidden p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="p-2.5 border-b border-slate-100 dark:border-slate-800">
+              <button onclick="startNewChat()" class="w-full py-2 px-3 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                <span>+ محادثة جديدة</span>
+              </button>
+            </div>
+            <div id="gemini-chats-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
+          </aside>
+
+          <!-- Main Chat Area -->
+          <div class="flex-1 flex flex-col min-w-0">
+            <!-- Messages Stream -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+
+            <!-- Typing Indicator -->
+            <div id="gemini-typing" class="hidden px-5 py-2 flex items-center gap-2 text-xs font-bold text-emeraldOfficial">
+              <span class="w-2 h-2 rounded-full bg-emeraldOfficial animate-bounce"></span>
+              <span class="w-2 h-2 rounded-full bg-emeraldOfficial animate-bounce" style="animation-delay:0.15s"></span>
+              <span class="w-2 h-2 rounded-full bg-emeraldOfficial animate-bounce" style="animation-delay:0.3s"></span>
+              <span>Gemini يكتب الإجابة الآن...</span>
+            </div>
+
+            <!-- Message Composer -->
+            <div class="p-3 sm:p-4 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2">
+              <input id="gemini-input" type="text" placeholder="اكتب رسالتك إلى Gemini (قرارات، سجلات، مذكرات، إذاعات)..."
+                onkeydown="if(event.key==='Enter') handleGeminiSend()"
+                class="flex-1 bg-softBg dark:bg-slate-900 border border-emeraldOfficial/40 focus:border-emeraldOfficial rounded-2xl px-4 py-3 text-sm outline-none transition" />
+              <button id="gemini-send-btn" onclick="handleGeminiSend()" class="px-5 py-3 rounded-2xl bg-gradient-to-l from-navy to-emeraldOfficial hover:opacity-95 text-white text-sm font-extrabold shadow-md transition flex items-center gap-1.5 shrink-0">
+                <span>إرسال</span>
+                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: عن المطور ==================== -->
+    <section id="tab-about" class="tab-pane space-y-6">
+      <!-- Official Profile Card (Natural Flow - Zero Negative Margin Overlap) -->
+      <div class="mt-3 bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 sm:p-8 space-y-6">
+        <!-- Centered Identity Header -->
+        <div class="flex flex-col items-center text-center space-y-3 pb-6 border-b border-slate-200 dark:border-slate-700">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-goldWarm/15 text-goldWarm-dark dark:text-goldWarm text-xs font-extrabold border border-goldWarm/30">
+            مطور ومؤسس منصة دليل الأخصائي الذكي
+          </span>
+          <h2 id="dev-profile-name" onclick="handleDevSecretTap()" class="text-2xl sm:text-3xl font-black text-navy dark:text-white leading-snug select-none cursor-default">
+            الأستاذ / ياسر محمد السيد السيد
+          </h2>
+          <p class="text-sm sm:text-base font-extrabold text-emeraldOfficial dark:text-emerald-400">
+            مسؤول الاتحادات الطلابية
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            توجيه التربية الاجتماعية والاتحادات الطلابية — إدارة يوسف الصديق التعليمية — مديرية التربية والتعليم بمحافظة الفيوم
+          </p>
+        </div>
+
+        <!-- Professional Vision & Mission -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-navy text-goldWarm flex items-center justify-center font-bold mb-2.5">1</div>
+            <h3 class="font-extrabold text-sm text-navy dark:text-goldWarm mb-1">الوصول الدقيق للتشريعات</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              تيسير الوصول السريع والدقيق للقرارات الوزارية واللوائح المنظمة لعمل التربية الاجتماعية والاتحادات الطلابية.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-emeraldOfficial text-white flex items-center justify-center font-bold mb-2.5">2</div>
+            <h3 class="font-extrabold text-sm text-navy dark:text-goldWarm mb-1">التحول الرقمي وتوحيد السجلات</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              تطوير العمل الميداني والإداري للأخصائي الاجتماعي عبر أدوات التحول الرقمي والتربية الاجتماعية الرقمية وتوحيد السجلات.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-goldWarm text-navy flex items-center justify-center font-bold mb-2.5">3</div>
+            <h3 class="font-extrabold text-sm text-navy dark:text-goldWarm mb-1">توظيف الذكاء الاصطناعي</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              توظيف تقنيات الذكاء الاصطناعي لخدمة العمل التربوي ورعاية الطلاب واكتشاف القيادات الطلابية.
+            </p>
+          </div>
+        </div>
+
+        <!-- Platform Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-2xl bg-navy text-white text-center">
+            <div class="text-2xl font-black text-goldWarm">16</div>
+            <div class="text-[11px] text-slate-200 mt-0.5">قراراً وزارياً ونشرة</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emeraldOfficial text-white text-center">
+            <div class="text-2xl font-black text-goldWarm">22</div>
+            <div class="text-[11px] text-slate-100 mt-0.5">دليلاً مهنياً وسجلاً</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-navy-light text-white text-center">
+            <div class="text-2xl font-black text-goldWarm">4</div>
+            <div class="text-[11px] text-slate-200 mt-0.5">مجلدات إذاعات مدرسية</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emeraldOfficial-dark text-white text-center">
+            <div class="text-2xl font-black text-goldWarm">6</div>
+            <div class="text-[11px] text-slate-200 mt-0.5">أدوات وحاسبات تفاعلية</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-gradient-to-br from-blue-700 to-purple-700 text-white text-center">
+            <div class="text-2xl font-black text-white">Gemini</div>
+            <div class="text-[11px] text-blue-100 mt-0.5">مساعد ذكي متكامل</div>
+          </div>
+        </div>
+
+        <!-- Official Footer -->
+        <div class="pt-5 border-t border-slate-200 dark:border-slate-700 text-center">
+          <p class="text-xs sm:text-sm font-bold text-navy dark:text-goldWarm">
+            تم التطوير والتصميم بواسطة أ. ياسر محمد السيد السيد — إدارة يوسف الصديق التعليمية — الفيوم
+          </p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            منصة "دليل الأخصائي الذكي" للتحول الرقمي في التربية الاجتماعية • العام الدراسي 2026 / 2027
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DETAIL / PRINT MODAL ==================== -->
+  <div id="print-area-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="modal-card bg-white dark:bg-slate-800 max-w-4xl mx-auto rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-4">
+      <!-- Modal Header -->
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between gap-3 no-print">
+        <div class="min-w-0">
+          <span id="modal-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-goldWarm/20 text-goldWarm mb-1">وثيقة رسمية</span>
+          <h3 id="modal-title" class="text-base sm:text-lg font-extrabold truncate">العنوان</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modal-ask-gemini" class="hidden px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1">
+            <span>اسأل Gemini</span>
+          </button>
+          <button onclick="printModalContent()" class="px-3 py-1.5 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold">طباعة</button>
+          <button onclick="closeModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-5 sm:p-7 text-sm leading-relaxed space-y-4 max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM DIALOG OVERLAY (WARNING / RENAME / DELETE) ==================== -->
+  <div id="custom-dialog-overlay" class="fixed inset-0 z-[70] hidden bg-slate-950/65 backdrop-blur-sm p-4 flex items-center justify-center no-print">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="custom-dialog-title" class="text-sm sm:text-base font-extrabold">تنبيه</h3>
+        <button onclick="closeCustomDialog()" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="custom-dialog-body" class="p-5 text-sm leading-relaxed text-slate-700 dark:text-slate-200 space-y-3"></div>
+      <div id="custom-dialog-actions" class="px-5 py-3.5 bg-softBg dark:bg-slate-900/70 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] no-print">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+      <!-- 1. السجلات -->
+      <button onclick="switchTab('records')" data-tab="records" class="nav-btn active-nav flex flex-col items-center justify-center gap-0.5 text-navy dark:text-goldWarm relative">
+        <span class="nav-indicator absolute top-0 w-10 h-1 rounded-b-full bg-emeraldOfficial"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span class="text-[11px] font-bold">السجلات</span>
+      </button>
+
+      <!-- 2. القرارات -->
+      <button onclick="switchTab('decrees')" data-tab="decrees" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 relative">
+        <span class="nav-indicator hidden absolute top-0 w-10 h-1 rounded-b-full bg-emeraldOfficial"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+        </svg>
+        <span class="text-[11px] font-bold">القرارات</span>
+      </button>
+
+      <!-- 3. الحقيبة -->
+      <button onclick="switchTab('toolkit')" data-tab="toolkit" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 relative">
+        <span class="nav-indicator hidden absolute top-0 w-10 h-1 rounded-b-full bg-emeraldOfficial"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <span class="text-[11px] font-bold">الحقيبة</span>
+      </button>
+
+      <!-- 4. Gemini -->
+      <button onclick="switchTab('gemini')" data-tab="gemini" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 relative">
+        <span class="nav-indicator hidden absolute top-0 w-10 h-1 rounded-b-full bg-blue-500"></span>
+        <div class="flex items-center gap-1">
+          <svg class="w-5 h-5 gemini-glow" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGradMain)"/>
+          </svg>
+        </div>
+        <span class="text-[11px] font-extrabold bg-gradient-to-l from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Gemini</span>
+      </button>
+
+      <!-- 5. عن المطور -->
+      <button onclick="switchTab('about')" data-tab="about" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 relative">
+        <span class="nav-indicator hidden absolute top-0 w-10 h-1 rounded-b-full bg-goldWarm"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span class="text-[11px] font-bold">عن المطور</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script id="dalil-app-script">
+    // =========================================================================
+    // 1. UTILITIES: STATE, DIALOG, TOAST, CLIPBOARD, THEME, NAV, PRINT & MODAL
+    // =========================================================================
+    let currentModalPrintOverride = null;
+    let currentActiveTab = 'records';
+    let currentActiveTool = 'budget';
+    let activeRecordFilter = 'all';
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function saveAppState() {
+      try {
+        const initSliders = Array.from(document.querySelectorAll('.init-slider')).map(el => parseInt(el.value, 10) || 0);
+        const ldrSliders = Array.from(document.querySelectorAll('.ldr-slider')).map(el => parseInt(el.value, 10) || 0);
+        const state = {
+          activeTab: currentActiveTab,
+          activeTool: currentActiveTool,
+          activeRecordFilter: activeRecordFilter,
+          budgetTotal: document.getElementById('budget-total')?.value || '5000',
+          budgetSchool: document.getElementById('budget-school')?.value || '',
+          budgetAdmin: document.getElementById('budget-admin')?.value || 'إدارة يوسف الصديق التعليمية',
+          formType: document.getElementById('form-type-select')?.value || 'election',
+          formAdmin: document.getElementById('form-admin')?.value || 'إدارة يوسف الصديق التعليمية',
+          formSchool: document.getElementById('form-school')?.value || 'مدرسة ..............................',
+          initSliders,
+          ldrSliders,
+          quizIdx,
+          quizScore
+        };
+        localStorage.setItem('dalil_app_state_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function openCustomDialog(title, bodyHtml, buttons) {
+      const overlay = document.getElementById('custom-dialog-overlay');
+      document.getElementById('custom-dialog-title').textContent = title;
+      document.getElementById('custom-dialog-body').innerHTML = bodyHtml;
+      const actions = document.getElementById('custom-dialog-actions');
+      actions.innerHTML = '';
+      buttons.forEach(btn => {
+        const el = document.createElement('button');
+        el.textContent = btn.label;
+        el.className = btn.className || 'px-4 py-2 rounded-xl bg-navy text-white text-xs font-bold';
+        el.onclick = () => btn.onClick && btn.onClick();
+        actions.appendChild(el);
+      });
+      overlay.classList.remove('hidden');
+    }
+
+    function closeCustomDialog() {
+      document.getElementById('custom-dialog-overlay').classList.add('hidden');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-navy text-white border border-goldWarm/60 px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-goldWarm shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم النسخ بنجاح');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('dalil_theme', isDark ? 'dark' : 'light');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleMobileSearch() {
+      const box = document.getElementById('mobile-search-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('mobile-search-input').focus();
+      }
+    }
+
+    function switchTab(tabId, skipSave = false) {
+      currentActiveTab = tabId;
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-navy', active);
+        btn.classList.toggle('dark:text-goldWarm', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+        const ind = btn.querySelector('.nav-indicator');
+        if (ind) ind.classList.toggle('hidden', !active);
+      });
+
+      document.getElementById('global-search-results').classList.add('hidden');
+      if (!skipSave) saveAppState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTool(toolId, skipSave = false) {
+      currentActiveTool = toolId;
+      document.querySelectorAll('.tool-pane').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tool-' + toolId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        const active = btn.dataset.tool === toolId;
+        btn.className = active
+          ? 'tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow'
+          : 'tool-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+      });
+      if (!skipSave) saveAppState();
+    }
+
+    function updatePrintDate() {
+      const stamp = document.getElementById('print-date-stamp');
+      if (stamp) {
+        stamp.textContent = 'تاريخ الطباعة: ' + new Date().toLocaleDateString('ar-EG');
+      }
+    }
+
+    // Reliable Official Print Engine (Guaranteed Visible Output Across All Sections & Modals)
+    function triggerOfficialPrint(docTitle, bodyHtml) {
+      const sheet = document.getElementById('official-print-sheet');
+      if (!sheet) return;
+
+      const dateStr = new Date().toLocaleDateString('ar-EG');
+      sheet.innerHTML = `
+        <div class="print-sheet-header" style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0F2942;padding-bottom:10px;margin-bottom:16px;font-size:13px;font-weight:700;">
+          <div>
+            <div>وزارة التربية والتعليم والتعليم الفني</div>
+            <div>توجيه التربية الاجتماعية والاتحادات الطلابية</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:800;">منصة دليل الأخصائي الذكي</div>
+            <div style="font-size:12px;font-weight:600;">العام الدراسي 2026 / 2027</div>
+          </div>
+          <div style="text-align:left;">
+            <div>تاريخ الطباعة: ${dateStr}</div>
+          </div>
+        </div>
+        ${docTitle ? `<h2 style="text-align:center;font-size:18px;font-weight:800;margin:0 0 16px 0;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">${docTitle}</h2>` : ''}
+        <div style="font-size:14px;line-height:1.9;">${bodyHtml}</div>
+      `;
+
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'visible';
+
+      try {
+        let printFrame = document.getElementById('dalil-print-iframe');
+        if (printFrame) printFrame.remove();
+
+        printFrame = document.createElement('iframe');
+        printFrame.id = 'dalil-print-iframe';
+        printFrame.style.position = 'fixed';
+        printFrame.style.right = '0';
+        printFrame.style.bottom = '0';
+        printFrame.style.width = '0';
+        printFrame.style.height = '0';
+        printFrame.style.border = '0';
+        document.body.appendChild(printFrame);
+
+        const frameDoc = printFrame.contentWindow.document;
+        frameDoc.open();
+        frameDoc.write(`<!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="UTF-8" />
+            <title>${docTitle || 'طباعة رسمية — دليل الأخصائي الذكي'}</title>
+            <style>
+              @page { size: A4; margin: 14mm; }
+              body { font-family: 'Cairo', 'Tajawal', 'Amiri', Arial, sans-serif; direction: rtl; color: #000; background: #fff; margin: 0; padding: 10px; line-height: 1.85; font-size: 14px; }
+              h2, h3, h4 { color: #0F2942; margin: 8px 0; }
+              table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+              th, td { border: 1px solid #334155; padding: 7px 9px; text-align: right; }
+              th { background: #f1f5f9; font-weight: bold; }
+              ul, ol { margin: 8px 20px 8px 0; padding: 0; }
+              .no-print, button { display: none !important; }
+            </style>
+          </head>
+          <body>${sheet.innerHTML}</body>
+          </html>`);
+        frameDoc.close();
+
+        setTimeout(() => {
+          try {
+            printFrame.contentWindow.focus();
+            printFrame.contentWindow.print();
+          } catch (innerErr) {
+            window.print();
+          } finally {
+            setTimeout(() => {
+              document.body.style.overflow = prevOverflow;
+            }, 600);
+          }
+        }, 180);
+      } catch (e) {
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => {
+            document.body.style.overflow = prevOverflow;
+          }, 600);
+        }, 120);
+      }
+    }
+
+    function smartPrint() {
+      updatePrintDate();
+      const modal = document.getElementById('print-area-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        printModalContent();
+        return;
+      }
+
+      const activeTabEl = document.querySelector('.tab-pane.active');
+      if (!activeTabEl) return;
+
+      let title = 'وثيقة من منصة دليل الأخصائي الذكي';
+      let contentHtml = '';
+
+      if (currentActiveTab === 'toolkit') {
+        const activeToolEl = activeTabEl.querySelector('.tool-pane:not(.hidden)');
+        if (activeToolEl) {
+          const clone = activeToolEl.cloneNode(true);
+          clone.querySelectorAll('.no-print, button, input[type="range"]').forEach(el => el.remove());
+          const h3 = activeToolEl.querySelector('h3');
+          title = h3 ? h3.textContent.trim() : 'الحقيبة والأدوات الذكية';
+          contentHtml = clone.innerHTML;
+        }
+      } else if (currentActiveTab === 'gemini') {
+        const chatBox = document.getElementById('chat-messages');
+        const activeChat = getActiveChat();
+        title = activeChat ? `محادثة Gemini: ${activeChat.title}` : 'محادثة المساعد الذكي Gemini';
+        const clone = chatBox.cloneNode(true);
+        clone.querySelectorAll('button').forEach(el => el.remove());
+        contentHtml = clone.innerHTML;
+      } else {
+        const clone = activeTabEl.cloneNode(true);
+        clone.querySelectorAll('.no-print, button, input, select').forEach(el => el.remove());
+        const h2 = activeTabEl.querySelector('h2');
+        title = h2 ? h2.textContent.trim() : title;
+        contentHtml = clone.innerHTML;
+      }
+
+      triggerOfficialPrint(title, contentHtml);
+    }
+
+    function openModal(badge, title, bodyHtml, showAskGemini = false, geminiPrompt = '', customPrintFn = null) {
+      const modal = document.getElementById('print-area-modal');
+      document.getElementById('modal-badge').textContent = badge || 'وثيقة رسمية';
+      document.getElementById('modal-title').textContent = title || '';
+      document.getElementById('modal-body').innerHTML = bodyHtml || '';
+      currentModalPrintOverride = customPrintFn;
+
+      const askBtn = document.getElementById('modal-ask-gemini');
+      if (showAskGemini && geminiPrompt) {
+        askBtn.classList.remove('hidden');
+        askBtn.onclick = () => {
+          closeModal();
+          askGeminiAbout(geminiPrompt);
+        };
+      } else {
+        askBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('modal-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('print-area-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('modal-open');
+      document.body.style.overflow = '';
+      currentModalPrintOverride = null;
+    }
+
+    function printModalContent() {
+      if (typeof currentModalPrintOverride === 'function') {
+        currentModalPrintOverride();
+        return;
+      }
+      const title = document.getElementById('modal-title')?.textContent || 'وثيقة رسمية';
+      const bodyClone = document.getElementById('modal-body').cloneNode(true);
+      bodyClone.querySelectorAll('.no-print').forEach(el => el.remove());
+      triggerOfficialPrint(title, bodyClone.innerHTML);
+    }
+
+    function askGeminiAbout(promptText) {
+      switchTab('gemini');
+      setTimeout(() => sendQuickPrompt(promptText), 200);
+    }
+
+    // Close modals/dialogs on backdrop click or Escape key
+    document.getElementById('print-area-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'print-area-modal') closeModal();
+    });
+    document.getElementById('custom-dialog-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'custom-dialog-overlay') closeCustomDialog();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCustomDialog();
+        closeModal();
+      }
+    });
+
+    // =========================================================================
+    // 2. DATA REPOSITORY: RECORDS (TAB 1)
+    // =========================================================================
+    const RECORDS_DATA = [
+      {
+        id: 'rec-unions-committees',
+        cat: 'unions',
+        badge: 'الاتحادات الطلابية',
+        title: 'سجل اللجان الخمس للاتحادات الطلابية',
+        summary: 'تشكيل واختصاصات اللجان الخمس (الدينية والثقافية، الاجتماعية، العلمية، الرياضية، الفنية) وفق القرار 62 لسنة 2013.',
+        innerTabs: [
+          {
+            name: 'الدينية والثقافية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اللجنة الدينية والثقافية</h4><p>تهدف إلى ترسيخ القيم الدينية والانتماء الوطني، تنظيم الندوات الثقافية، الإذاعة المدرسية، المسابقات الأدبية وحفظ القرآن الكريم، ومناهضة الشائعات.</p><ul class="list-disc mr-5 mt-2 space-y-1"><li>إعداد خطة شهرية مرتبطة بالموضوع المحوري «الاتحادات الطلابية وطالب عالمي متجذر».</li><li>تفعيل المكتبة المدرسية والصحافة والإذاعة الصباحية.</li><li>توثيق الاجتماعات الدورية والتقارير الختامية بالسجل الرسمي.</li></ul>'
+          },
+          {
+            name: 'الاجتماعية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اللجنة الاجتماعية</h4><p>تعمل على تنمية روح التكافل والتعاون، تنظيم الرحلات التربوية والمعسكرات، المشاركة في معارض التكافل، ودعم الطلاب الأيتام والأولى بالرعاية بسرية تامة.</p><ul class="list-disc mr-5 mt-2 space-y-1"><li>المشاركة في برامج رعاية الطلاب بالتنسيق مع الأخصائي الاجتماعي.</li><li>تنفيذ معسكرات الخدمة العامة وتجميل المدرسة.</li><li>نشر ثقافة التسامح ومواجهة التنمر والعنف المدرسي.</li></ul>'
+          },
+          {
+            name: 'العلمية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اللجنة العلمية</h4><p>تشجيع البحث العلمي، التحول الرقمي، الذكاء الاصطناعي، الموهوبين علمياً، وتنظيم المعارض والندوات العلمية وزيارات المراكز البحثية.</p><ul class="list-disc mr-5 mt-2 space-y-1"><li>تشكيل فرق الابتكار والتطبيقات الرقمية بالمدرسة.</li><li>تنظيم مسابقات أوائل الطلبة والوعي البيئي والمناخي.</li></ul>'
+          },
+          {
+            name: 'الرياضية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اللجنة الرياضية</h4><p>نشر الثقافة الرياضية والروح التنافسية الشريفة، وتنظيم الدورات الرياضية الداخلية وبرامج اللياقة البدنية والكشفية بالتعاون مع التربية الرياضية.</p>'
+          },
+          {
+            name: 'الفنية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اللجنة الفنية</h4><p>اكتشاف المواهب في الرسم والموسيقى والمسرح والخط العربي، وإقامة المعارض الفنية والاحتفالات بالمناسبات القومية والوطنية.</p>'
+          }
+        ]
+      },
+      {
+        id: 'rec-unions-pioneership',
+        cat: 'unions',
+        badge: 'الريادة والمكتب التنفيذي',
+        title: 'سجل مجلس اتحاد الطلاب والمكتب التنفيذي والريادة',
+        summary: 'محاضر انتخابات الفصول والمدرسة، تشكيل مجلس الاتحاد والمكتب التنفيذي، وخطة حصص الريادة الأسبوعية.',
+        content: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">مكونات السجل الرسمي</h4><ul class="list-disc mr-5 space-y-1.5"><li><strong>الجدول الزمني للانتخابات:</strong> انتخاب مجالس الفصول (الأمين، الأمين المساعد، ومقررو اللجان الخمس) خلال الأسابيع الأولى من الدراسة، يليه تشكيل مجلس اتحاد المدرسة والمكتب التنفيذي.</li><li><strong>اجتماعات مجلس الاتحاد:</strong> يعقد دورياً لمناقشة خطط اللجان ومقترحات الطلاب واعتماد الميزانية وفق المادة 67.</li><li><strong>دور الرائد العام (مدير المدرسة) والأخصائي المسؤول:</strong> الإشراف التربوي، توجيه القيادات الطلابية، وتفعيل حصة الريادة لرائد الفصل.</li><li><strong>تفعيل الموضوع المحوري 2026/2027:</strong> ربط كافة الأنشطة ببناء «طالب عالمي متجذر» يجمع بين الهوية الوطنية والمهارات العالمية.</li></ul>'
+      },
+      {
+        id: 'rec-trustees',
+        cat: 'trustees',
+        badge: 'القرار 306 لسنة 2014',
+        title: 'سجلات مجلس الأمناء والآباء والمعلمين (4 لجان)',
+        summary: 'الجمعية العمومية، التشكيل القانوني للمجلس، واختصاصات اللجان الأربع الأساسية والميزانية.',
+        innerTabs: [
+          {
+            name: 'لجنة دعم العملية التعليمية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">لجنة دعم العملية التعليمية</h4><p>متابعة انتظام الدراسة، تذليل المعوقات التعليمية، دعم برامج التقوية والموهوبين، والمشاركة في تفعيل مبادرات التحول الرقمي والجودة المدرسية.</p>'
+          },
+          {
+            name: 'لجنة الصيانة والمنشآت',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">لجنة الصيانة والمنشآت</h4><p>حصر احتياجات الصيانة البسيطة بالمدرسة، التأكد من توافر اشتراطات الأمن والسلامة المهنية، ومتابعة نظافة الفصول والمرافق وتجميل الأفنية.</p>'
+          },
+          {
+            name: 'لجنة الأنشطة والمشاركات',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">لجنة الأنشطة والمشاركات المجتمعية</h4><p>تفعيل الشراكة مع مؤسسات المجتمع المدني، دعم المسابقات والحفلات المدرسية، وتشجيع المبادرات التطوعية لأولياء الأمور.</p>'
+          },
+          {
+            name: 'لجنة التكافل والدعم المادي',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">لجنة التكافل والدعم المادي</h4><p>بحث حالات الطلاب غير القادرين والأيتام بالتنسيق السري مع الأخصائي الاجتماعي، وتقديم الدعم العيني وسداد المصروفات الدراسية وفق الضوابط المالية.</p>'
+          }
+        ]
+      },
+      {
+        id: 'rec-school-board',
+        cat: 'board',
+        badge: 'الإدارة المدرسية',
+        title: 'سجل مجلس إدارة المدرسة',
+        summary: 'تشكيل مجلس إدارة المدرسة برئاسة مدير المدرسة وعضوية الوكلاء والأخصائي الاجتماعي، وجدول أعمال الاجتماعات الشهرية.',
+        content: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">اختصاصات مجلس إدارة المدرسة</h4><ul class="list-disc mr-5 space-y-1.5"><li>اعتماد خطط العمل المدرسية السنوية وتوزيع الأدوار واللجان الداخلية.</li><li>مناقشة تقارير الأخصائي الاجتماعي حول الانضباط المدرسي ومشكلات الطلاب والغياب المتكرر.</li><li>متابعة تنفيذ القرارات الوزارية والكتب الدورية ولائحة التحفيز التربوي والانضباط (قرار 150 لسنة 2024).</li><li>توثيق المحاضر بأرقام مسلسلة وتوقيع الأعضاء واعتماد رئيس المجلس.</li></ul>'
+      },
+      {
+        id: 'rec-casework',
+        cat: 'casework',
+        badge: 'الخدمة الفردية',
+        title: 'ملفات ونماذج الخدمة الفردية الأربعة',
+        summary: 'الأربعة ملفات الأساسية: الحالات الفردية (سلوكية/نفسية)، الحالات الاقتصادية والأيتام، التأخر الدراسي، والموهوبين والمتفوقين.',
+        innerTabs: [
+          {
+            name: '1. الحالات السلوكية والنفسية',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">ملف الحالات السلوكية والنفسية (سري للغاية)</h4><p>يشمل بيانات الطالب الأساسية، سبب الإحالة، التاريخ التطوري والأسري، التشخيص الاجتماعي المهني، خطة التدخل العلاجي (مقابلات فردية/تعديل سلوك/إشراك ولي الأمر)، والمتابعة الدورية حتى استقرار الحالة.</p>'
+          },
+          {
+            name: '2. الحالات الاقتصادية والأيتام',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">ملف الحالات الاقتصادية والأيتام</h4><p>حصر الطلاب الأيتام وأبناء الأسر الأولى بالرعاية (تكافل وكرامة وغيرها)، استيفاء البحوث الاجتماعية السرية، وتقديم الدعم عبر صندوق التكافل ومجلس الأمناء دون أي حرج للطالب.</p>'
+          },
+          {
+            name: '3. التأخر الدراسي والغياب',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">ملف التأخر الدراسي والانقطاع</h4><p>متابعة كشوف الغياب المتكرر والانخفاض التحصيلي، التواصل الفوري مع الأسرة، دراسة الأسباب الاجتماعية أو الصحية، ووضع خطة علاجية مشتركة مع المعلمين.</p>'
+          },
+          {
+            name: '4. الموهوبين والمتفوقين',
+            body: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">ملف الموهوبين والمتفوقين</h4><p>اكتشاف المواهب العلمية والأدبية والفنية والرياضية، تصنيفها، ترشيح الطلاب للمسابقات القومية، وتكريمهم دورياً لتحفيز التميز المدرسي.</p>'
+          }
+        ]
+      },
+      {
+        id: 'rec-guidance',
+        cat: 'guidance',
+        badge: 'الإرشاد والبرامج',
+        title: 'سجل الإرشاد الجمعي والندوات والرحلات',
+        summary: 'تخطيط وتنفيذ الندوات التوعوية، ورش تعديل السلوك، الرحلات العلمية والترفيهية، ومعسكرات الخدمة العامة.',
+        content: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">محاور سجل البرامج والإرشاد الجمعي</h4><ul class="list-disc mr-5 space-y-1.5"><li><strong>الندوات والمحاضرات:</strong> توثيق العنوان، التاريخ، المحاضر، عدد المستفيدين، التوصيات، والصور الموثقة.</li><li><strong>الجماعات المدرسية:</strong> جماعة أصدقاء بيت العائلة، مناهضة التدخين والمخدرات، الهلال الأحمر، والرحلات.</li><li><strong>الرحلات والمعسكرات:</strong> استيفاء الموافقات الأمنية وموافقات أولياء الأمور، المذكرة المالية، وتقرير الإشراف.</li></ul>'
+      },
+      {
+        id: 'rec-encyclopedia',
+        cat: 'encyclopedia',
+        badge: 'موسوعة الأدلة (22 دليلاً)',
+        title: 'موسوعة أدلة مكتب مستشار التربية الاجتماعية (22 دليلاً)',
+        summary: 'فهرس شامل ومبسط لأهم 22 دليلاً مهنياً لتنظيم عمل الأخصائي الاجتماعي بالمراحل التعليمية المختلفة.',
+        content: '<h4 class="font-extrabold text-navy dark:text-goldWarm mb-2">قائمة الأدلة المهنية الـ 22</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">1. دليل الأخصائي الاجتماعي المبتدئ</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">2. دليل انتخابات الاتحادات الطلابية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">3. دليل تفعيل حصة الريادة</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">4. دليل مجالس الأمناء والآباء</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">5. دليل لائحة التحفيز والانضباط (150)</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">6. دليل العمل مع الحالات الفردية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">7. دليل بحث الظواهر الاجتماعية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">8. دليل رعاية الموهوبين والمتفوقين</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">9. دليل مناهضة التنمر والعنف</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">10. دليل الوقاية من التدخين والإدمان</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">11. دليل الرحلات والمعسكرات المدرسية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">12. دليل الأندية الصيفية والأنشطة</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">13. دليل رعاية طلاب الدمج</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">14. دليل أصدقاء بيت العائلة المصرية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">15. دليل مسابقة الرائد المثالي</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">16. دليل المبادرات الطلابية والمجتمعية</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">17. دليل المكاتب التنفيذية والقيادات</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">18. دليل التكافل الاجتماعي المدرسي</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">19. دليل المواطنة الرقمية والأمن السيبراني</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">20. دليل التوجيه والإرشاد الجمعي</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">21. دليل التوعية البيئية والتغير المناخي</div><div class="p-2 rounded-lg bg-softBg dark:bg-slate-900">22. دليل الجودة والاعتماد في التربية الاجتماعية</div></div>'
+      }
+    ];
+
+    function filterRecords(cat, skipSave = false) {
+      activeRecordFilter = cat;
+      document.querySelectorAll('.rec-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? 'rec-filter-btn active-filter shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow'
+          : 'rec-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial';
+      });
+      renderRecords();
+      if (!skipSave) saveAppState();
+    }
+
+    function renderRecords() {
+      const grid = document.getElementById('records-grid');
+      if (!grid) return;
+      const items = activeRecordFilter === 'all'
+        ? RECORDS_DATA
+        : RECORDS_DATA.filter(r => r.cat === activeRecordFilter);
+
+      grid.innerHTML = items.map(r => `
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emeraldOfficial/10 text-emeraldOfficial dark:text-emerald-400 text-[11px] font-extrabold mb-2">${r.badge}</span>
+            <h3 class="text-base font-extrabold text-navy dark:text-white leading-snug">${r.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${r.summary}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-700">
+            <button onclick="openRecordModal('${r.id}')" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition">فتح السجل والتفاصيل</button>
+            <button onclick="askGeminiAbout('اشرح لي كيفية تنظيم وتفعيل ${r.title} عملياً في المدرسة')" class="text-xs font-bold text-emeraldOfficial hover:underline">اسأل Gemini ←</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openRecordModal(id) {
+      const rec = RECORDS_DATA.find(r => r.id === id);
+      if (!rec) return;
+
+      let bodyHtml = '';
+      if (rec.innerTabs && rec.innerTabs.length) {
+        const tabsHeader = rec.innerTabs.map((t, i) => `
+          <button onclick="switchModalInnerTab(this, ${i})" class="modal-inner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${i === 0 ? 'bg-navy text-white' : 'bg-softBg dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'}">${t.name}</button>
+        `).join('');
+
+        const tabsContent = rec.innerTabs.map((t, i) => `
+          <div class="modal-inner-tab-pane ${i === 0 ? '' : 'hidden'} p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${t.body}</div>
+        `).join('');
+
+        bodyHtml = `<p class="text-xs text-slate-500 dark:text-slate-400">${rec.summary}</p><div class="flex flex-wrap gap-2 no-print">${tabsHeader}</div><div>${tabsContent}</div>`;
+      } else {
+        bodyHtml = `<p class="text-xs text-slate-500 dark:text-slate-400">${rec.summary}</p><div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${rec.content}</div>`;
+      }
+
+      openModal(rec.badge, rec.title, bodyHtml, true, `أريد شرحاً تطبيقياً ونموذج محضر لـ ${rec.title}`);
+    }
+
+    function switchModalInnerTab(btn, idx) {
+      document.querySelectorAll('.modal-inner-tab-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'modal-inner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-navy text-white'
+          : 'modal-inner-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-softBg dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+      });
+      document.querySelectorAll('.modal-inner-tab-pane').forEach((p, i) => {
+        p.classList.toggle('hidden', i !== idx);
+      });
+    }
+
+    // =========================================================================
+    // 3. DATA REPOSITORY: 16 MINISTERIAL DECREES (TAB 2)
+    // =========================================================================
+    function getDownloadedDecrees() {
+      try {
+        return JSON.parse(localStorage.getItem('dalil_downloaded_decrees_v1')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function markDecreeDownloaded(decreeKey) {
+      const list = getDownloadedDecrees();
+      if (!list.includes(decreeKey)) {
+        list.push(decreeKey);
+        localStorage.setItem('dalil_downloaded_decrees_v1', JSON.stringify(list));
+      }
+    }
+
+    const DECREES_DATA = [
+      {
+        num: '62', year: '2013', cat: 'اتحادات ومجالس',
+        title: 'لائحة الاتحادات الطلابية والريادة',
+        details: 'اللائحة الأساسية المنظمة للاتحادات الطلابية بمراحل التعليم قبل الجامعي: أهداف الاتحاد، التشكيلات (الفصل، المدرسة، الإدارة، المديرية، الجمهورية)، اختصاصات اللجان الخمس والمكتب التنفيذي، والمادة (67) المنظمة لتوزيع حصيلة ميزانية الاتحادات.'
+      },
+      {
+        num: '150', year: '2024', cat: 'انضباط وسلوك',
+        title: 'لائحة التحفيز التربوي والانضباط المدرسي',
+        details: 'تنظم قواعد التحفيز الإيجابي ودرجات المواظبة والسلوك، وتصنف المخالفات السلوكية إلى مستويات متدرجة مع إجراءات علاجية وتربوية واضحة، وتشكل لجنة الحماية المدرسية برئاسة مدير المدرسة وعضوية الأخصائي الاجتماعي وممثلي مجلس الأمناء والاتحاد.'
+      },
+      {
+        num: '306', year: '2014', cat: 'اتحادات ومجالس',
+        title: 'إعادة تنظيم مجالس الأمناء والآباء والمعلمين',
+        details: 'يحدد تشكيل الجمعية العمومية للآباء، وانتخاب مجلس الأمناء على مستوى المدرسة والإدارة والمديرية والجمهورية، وتحديد اختصاصات اللجان الأربع (دعم العملية التعليمية، الصيانة، الأنشطة، والتكافل) وضوابط الصرف المالي.'
+      },
+      {
+        num: '142', year: '2026', cat: 'تقييم ومصروفات',
+        title: 'ضوابط الرسوم والاشتراكات والمصروفات الدراسية',
+        details: 'ينظم فئات الرسوم والاشتراكات ومقابل الخدمات الإضافية لكل مرحلة تعليمية، والفئات المعفاة من المصروفات الدراسية (الأيتام، أبناء الشهداء، أسر تكافل وكرامة، والظروف الاجتماعية المعتمدة ببحث اجتماعي).'
+      },
+      {
+        num: '136', year: '2024', cat: 'تقييم ومصروفات',
+        title: 'نظام الدراسة والتقييم لمرحلة التعليم الابتدائي',
+        details: 'يحدد آليات التقييم التكويني والاختبارات الشهرية والمهام الأدائية ودرجات المواظبة والسلوك لتلاميذ الصفوف الابتدائية.'
+      },
+      {
+        num: '137', year: '2024', cat: 'تقييم ومصروفات',
+        title: 'نظام الدراسة والتقييم للمرحلة الإعدادية',
+        details: 'ينظم توزيع الدرجات لأعمال السنة والتقييمات الأسبوعية والشهرية والمواظبة والانضباط السلوكي لطلاب المرحلة الإعدادية.'
+      },
+      {
+        num: '138', year: '2024', cat: 'تقييم ومصروفات',
+        title: 'نظام الدراسة والتقييم للمرحلة الثانوية العامة',
+        details: 'يوضح هيكل المواد الدراسية ونسب التقييم الفصلي وأعمال السنة والمواظبة والسلوك لطلاب الصفين الأول والثاني الثانوي وضوابط الصف الثالث.'
+      },
+      {
+        num: '167', year: '2023', cat: 'أنشطة ورحلات',
+        title: 'مجموعات الدعم والتقوية المدرسية',
+        details: 'ينظم إقامة مجموعات الدعم المدرسية داخل المدارس بضوابط مالية وإدارية واضحة، مع منح خصومات وإعفاءات للفئات الأولى بالرعاية بناءً على تقارير الأخصائي الاجتماعي.'
+      },
+      {
+        num: '252', year: '2017', cat: 'انضباط وسلوك',
+        title: 'قبول التلاميذ ذوي الإعاقة البسيطة بمدارس الدمج',
+        details: 'ينظم شروط وإجراءات دمج الطلاب ذوي الاحتياجات الخاصة البسيطة بمدارس التعليم العام، ودور الأخصائي الاجتماعي في تهيئة البيئة المدرسية والزملاء نفسياً واجتماعياً.'
+      },
+      {
+        num: '287', year: '2016', cat: 'انضباط وسلوك',
+        title: 'المرجعية السابقة للانضباط المدرسي (تم تحديثها بالقرار 150)',
+        details: 'مفيدة للمقارنة التاريخية وفهم تطور المعالجة التربوية للمخالفات السلوكية ولجان الحماية المدرسية وصولاً إلى اللائحة الحديثة 150 لسنة 2024.'
+      },
+      {
+        num: '313', year: '2011', cat: 'أنشطة ورحلات',
+        title: 'إعادة تنظيم التقويم التربوي والأنشطة اللاصفية',
+        details: 'يرسخ دور الأنشطة التربوية والاجتماعية والفنية والرياضية في بناء شخصية الطالب وتقييم مشاركته الفعلية داخل الجماعات المدرسية.'
+      },
+      {
+        num: '53', year: '2016', cat: 'أنشطة ورحلات',
+        title: 'ضوابط تنظيم الرحلات والمعسكرات المدرسية',
+        details: 'يحدد شروط السلامة، نسب الإشراف (مشرف لكل عدد محدد من الطلاب)، استيفاء موافقات أولياء الأمور والتأمين، وقواعد الصرف المالي للرحلات.'
+      },
+      {
+        num: 'نشرة 1', year: '2026', cat: 'اتحادات ومجالس',
+        title: 'الموضوع المحوري للاتحادات الطلابية 2026/2027',
+        details: 'تحدد شعار وخطة العام الدراسي «الاتحادات الطلابية وطالب عالمي متجذر» وتوجه جميع المسابقات والمبادرات والندوات لتعزيز الهوية الوطنية والمهارات الرقمية والعالمية.'
+      },
+      {
+        num: 'كتاب دوري 18', year: '2025', cat: 'انضباط وسلوك',
+        title: 'مناهضة التنمر والعنف وحماية الطفل بالمدارس',
+        details: 'تشدد على تفعيل لجان الحماية المدرسية، حظر العقاب البدني والنفسي، ونشر ثقافة التسامح والتواصل الإيجابي، والتعاون مع خط نجدة الطفل 16000.'
+      },
+      {
+        num: 'كتاب دوري 24', year: '2025', cat: 'لوائح وتنظيم',
+        title: 'التحول الرقمي وتوحيد السجلات الإلكترونية للتربية الاجتماعية',
+        details: 'تشجع الأخصائيين الاجتماعيين والموجهين على توظيف الأدوات الرقمية في التوثيق والمتابعة وتحليل الظواهر المدرسية مع الحفاظ على سرية بيانات الحالات الفردية.'
+      },
+      {
+        num: 'قرار 234', year: '2014', cat: 'لوائح وتنظيم',
+        title: 'ضوابط المشاركة المجتمعية ومجالس إدارة المدارس',
+        details: 'ينظم آليات التعاون بين إدارة المدرسة والمجتمع المحلي والجمعيات الأهلية لتعظيم موارد الأنشطة ودعم الطلاب وفق اللوائح المالية المعتمدة.'
+      }
+    ];
+
+    function renderDecrees() {
+      const grid = document.getElementById('decrees-grid');
+      if (!grid) return;
+      const q = (document.getElementById('decree-search')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('decree-cat-filter')?.value || 'all';
+      const downloaded = getDownloadedDecrees();
+
+      const filtered = DECREES_DATA.filter(d => {
+        const matchCat = cat === 'all' || d.cat === cat;
+        const matchQ = !q || d.num.toLowerCase().includes(q) || d.year.includes(q) || d.title.toLowerCase().includes(q) || d.details.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full text-center p-8 bg-white dark:bg-slate-800 rounded-2xl text-slate-500 font-bold">لا توجد قرارات مطابقة للبحث الحالي.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => {
+        const origIdx = DECREES_DATA.indexOf(d);
+        const decreeKey = `${d.num}_${d.year}`;
+        const isDownloaded = downloaded.includes(decreeKey);
+        return `
+          <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg bg-navy text-goldWarm text-xs font-extrabold">قرار / ${d.num} لسنة ${d.year}</span>
+                  ${isDownloaded ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-[11px] font-extrabold">✓ تم تنزيله</span>' : ''}
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-emeraldOfficial/10 text-emeraldOfficial dark:text-emerald-400 text-[11px] font-bold">${d.cat}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-navy dark:text-white leading-snug">${d.title}</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed line-clamp-3">${d.details}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+              <div class="flex items-center gap-1.5">
+                <button onclick="openDecreeModal(${origIdx})" class="px-3 py-1.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold">عرض</button>
+                <button onclick="handleDecreePrintAction(${origIdx})" class="px-3 py-1.5 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold">تنزيل وطباعة</button>
+              </div>
+              <button onclick="askGeminiAbout('اشرح لي بالتفصيل قرار ${d.num} لسنة ${d.year} بشأن ${d.title} وتطبيقه العملي')" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">اسأل Gemini ←</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function executeDecreePrint(idx) {
+      const d = DECREES_DATA[idx];
+      if (!d) return;
+      const decreeKey = `${d.num}_${d.year}`;
+      markDecreeDownloaded(decreeKey);
+      renderDecrees();
+
+      const html = `
+        <div style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-weight:bold;font-size:13px;">
+            <span>رقم القرار / النشرة: ${d.num}</span> |
+            <span>السنة: ${d.year}</span> |
+            <span>التصنيف: ${d.cat}</span>
+          </div>
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:10px;">${d.title}</h3>
+          <p style="line-height:2;font-size:15px;">${d.details}</p>
+        </div>`;
+      triggerOfficialPrint(`قرار وزاري / ${d.num} لسنة ${d.year} — ${d.title}`, html);
+      showToast(`تم تجهيز قرار ${d.num} لسنة ${d.year} للطباعة والتنزيل`);
+    }
+
+    function handleDecreePrintAction(idx) {
+      const d = DECREES_DATA[idx];
+      if (!d) return;
+      const decreeKey = `${d.num}_${d.year}`;
+      const downloaded = getDownloadedDecrees();
+
+      if (downloaded.includes(decreeKey)) {
+        openCustomDialog(
+          'تحذير: تم تحميله سابقاً',
+          `<div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center shrink-0 font-black text-lg">!</div>
+            <div>
+              <p class="font-extrabold text-navy dark:text-goldWarm">تم تحميله سابقاً</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">لقد قمت بتنزيل وطباعة <strong>«قرار ${d.num} لسنة ${d.year} — ${d.title}»</strong> من قبل. ماذا تريد أن تفعل؟</p>
+            </div>
+          </div>`,
+          [
+            {
+              label: 'إغلاق الأمر',
+              className: 'px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold hover:opacity-90 transition',
+              onClick: () => closeCustomDialog()
+            },
+            {
+              label: 'طباعة مرة أخرى',
+              className: 'px-4 py-2 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow transition',
+              onClick: () => {
+                closeCustomDialog();
+                executeDecreePrint(idx);
+              }
+            }
+          ]
+        );
+      } else {
+        executeDecreePrint(idx);
+      }
+    }
+
+    function openDecreeModal(idx) {
+      const d = DECREES_DATA[idx];
+      if (!d) return;
+      const decreeKey = `${d.num}_${d.year}`;
+      const isDownloaded = getDownloadedDecrees().includes(decreeKey);
+      const body = `
+        <div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-lg bg-navy text-goldWarm">الرقم: ${d.num}</span>
+            <span class="px-3 py-1 rounded-lg bg-emeraldOfficial text-white">السنة: ${d.year}</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">التصنيف: ${d.cat}</span>
+            ${isDownloaded ? '<span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800">✓ تم تنزيله سابقاً</span>' : ''}
+          </div>
+          <h4 class="text-base font-extrabold text-navy dark:text-goldWarm">${d.title}</h4>
+          <p class="leading-loose text-slate-700 dark:text-slate-200">${d.details}</p>
+        </div>`;
+      openModal(
+        `قرار ${d.num} لسنة ${d.year}`,
+        d.title,
+        body,
+        true,
+        `اشرح لي أهم بنود وتطبيقات قرار ${d.num} لسنة ${d.year} (${d.title})`,
+        () => handleDecreePrintAction(idx)
+      );
+    }
+
+    // =========================================================================
+    // 4. TOOL 1: BUDGET CALCULATOR (ARTICLE 67 - DECREE 62)
+    // =========================================================================
+    const BUDGET_ITEMS = [
+      { label: 'برامج الخدمة العامة والمعسكرات والتطوع', pct: 35 },
+      { label: 'الرحلات التربوية والزيارات الميدانية', pct: 30 },
+      { label: 'المطبوعات والدروع والجوائز وشهادات التقدير', pct: 15 },
+      { label: 'الندوات والمحاضرات والمعارض المدرسية', pct: 10 },
+      { label: 'دعم أنشطة ومشروعات الفصول', pct: 5 },
+      { label: 'احتياطي عام ومصروفات طارئة معتمدة', pct: 5 }
+    ];
+
+    function calculateBudget(skipSave = false) {
+      const total = Math.max(0, parseFloat(document.getElementById('budget-total')?.value) || 0);
+      const tbody = document.getElementById('budget-table-body');
+      if (!tbody) return;
+
+      let rows = BUDGET_ITEMS.map(item => {
+        const amount = ((total * item.pct) / 100).toFixed(2);
+        return `
+          <tr class="hover:bg-softBg/60 dark:hover:bg-slate-900/40">
+            <td class="p-3 font-semibold">${item.label}</td>
+            <td class="p-3 text-center font-extrabold text-emeraldOfficial">${item.pct}%</td>
+            <td class="p-3 text-center font-black text-navy dark:text-goldWarm">${amount} ج.م</td>
+          </tr>`;
+      }).join('');
+
+      rows += `
+        <tr class="bg-navy/5 dark:bg-slate-900 font-black">
+          <td class="p-3">الإجمالي الكلي لموازنة اتحاد الطلاب</td>
+          <td class="p-3 text-center">100%</td>
+          <td class="p-3 text-center text-emeraldOfficial">${total.toFixed(2)} ج.م</td>
+        </tr>`;
+      tbody.innerHTML = rows;
+      if (!skipSave) saveAppState();
+    }
+
+    function printBudgetMemo() {
+      const total = Math.max(0, parseFloat(document.getElementById('budget-total')?.value) || 0);
+      const school = document.getElementById('budget-school')?.value || '..............................';
+      const admin = document.getElementById('budget-admin')?.value || 'إدارة يوسف الصديق التعليمية';
+      const rows = BUDGET_ITEMS.map(i => `<tr><td>${i.label}</td><td style="text-align:center">${i.pct}%</td><td style="text-align:center">${((total * i.pct) / 100).toFixed(2)} ج.م</td></tr>`).join('');
+
+      const html = `
+        <div style="font-size:15px;line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;font-weight:bold;border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:12px;">
+            <div>${admin}<br>${school}</div>
+            <div>مذكرة توزيع ميزانية الاتحادات الطلابية<br>وفق المادة (67) من القرار 62 لسنة 2013</div>
+          </div>
+          <p>السيد الأستاذ / مدير المدرسة (الرائد العام للاتحاد).. تحية طيبة وبعد،،،</p>
+          <p>نتشرف بعرض مشروع توزيع ميزانية الاتحادات الطلابية للعام الدراسي 2026 / 2027 بإجمالي حصيلة قدرها <strong>${total.toFixed(2)} جنيهاً مصرياً</strong> على البنود القانونية التالية:</p>
+          <table>
+            <thead><tr><th>البند القانوني</th><th style="text-align:center">النسبة</th><th style="text-align:center">المبلغ (جنيه)</th></tr></thead>
+            <tbody>${rows}<tr style="font-weight:bold;"><td>الإجمالي</td><td style="text-align:center">100%</td><td style="text-align:center">${total.toFixed(2)} ج.م</td></tr></tbody>
+          </table>
+          <div style="display:flex;justify-content:space-between;padding-top:36px;text-align:center;font-weight:bold;font-size:14px;">
+            <div>أمين الاتحاد<br><br>.................</div>
+            <div>الأخصائي الاجتماعي المسؤول<br><br>.................</div>
+            <div>يعتمد / الرائد العام (مدير المدرسة)<br><br>.................</div>
+          </div>
+        </div>`;
+      triggerOfficialPrint('مذكرة توزيع ميزانية الاتحادات الطلابية — المادة 67', html);
+    }
+
+    // =========================================================================
+    // 5. TOOL 2: RADIO BROADCASTS ENCYCLOPEDIA (15 COMPLETE SCRIPTS)
+    // =========================================================================
+    const RADIOS_DATA = [
+      { title: 'مواجهة التنمر ونشر التسامح المدرسي', vol: 'المجلد الثاني', verse: '﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ﴾', wisdom: 'الكلمة الطيبة جسر يبني الثقة، والسخرية معول يهدم القلوب.', word: 'التنمر سلوك مرفوض دينياً وتربوياً؛ لنحرص جميعاً على احترام اختلافاتنا ودعم زملائنا لتظل مدرستنا بيئة آمنة للجميع.' },
+      { title: 'الاتحادات الطلابية وطالب عالمي متجذر', vol: 'المجلد الرابع', verse: '﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾', wisdom: 'من عرف جذوره وهويته أبدع في آفاق العالم بثقة.', word: 'الموضوع المحوري للعام 2026/2027 يدعونا للجمع بين الاعتزاز بهويتنا المصرية الأصيلة وامتلاك مهارات العصر والقيادة الطلابية.' },
+      { title: 'فضل المعلم واحترامه', vol: 'المجلد الأول', verse: '﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾', wisdom: 'من علّمك حرفاً أضاء لك طريقاً نحو المستقبل.', word: 'المعلم هو صانع الأجيال وقدوتنا في العلم والأخلاق؛ فتوقيره والاستماع لتوجيهاته أول طريق للنجاح والتفوق.' },
+      { title: 'مواجهة الشائعات والوعي الرقمي', vol: 'المجلد الثالث', verse: '﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا﴾', wisdom: 'التثبت قبل النشر وعيٌ يحمي الأوطان.', word: 'في عصر وسائل التواصل، مسؤوليتنا الوطنية تبدأ بالتحقق من مصادر الأخبار وعدم تداول الشائعات التي تضر باستقرار المجتمع.' },
+      { title: 'الوقاية من التدخين والمخدرات', vol: 'المجلد الثالث', verse: '﴿وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ﴾', wisdom: 'صحتك أمانة، وقول «لا» لرفقاء السوء شجاعة.', word: 'التدخين والإدمان يسرقان الصحة والطموح؛ فلنملأ أوقاتنا بالرياضة والعلم، ولنتذكر أن الخط الساخن 16023 يقدم العلاج بسرية ومجانية.' },
+      { title: 'التحول الرقمي والذكاء الاصطناعي', vol: 'المجلد الرابع', verse: '﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾', wisdom: 'التقنية أداة ذكية بقدر حكمة من يستخدمها.', word: 'لنجعل استخدامنا للتكنولوجيا والذكاء الاصطناعي وسيلة للبحث والابتكار وتطوير مهاراتنا العلمية بمسؤولية وأمان رقمي.' },
+      { title: 'الانتماء الوطني ونصر أكتوبر المجيد', vol: 'المجلد الثالث', verse: '﴿وَأَعِدُّوا لَهُم مَّا اسْتَطَعْتُم مِّن قُوَّةٍ﴾', wisdom: 'حب الوطن يُترجم بالعمل والاجتهاد والحفاظ على مقدراته.', word: 'نصر أكتوبر ملحمة خالدة أثبتت عزيمة الجندي المصري؛ وواجبنا اليوم هو البناء بالعلم والانضباط لرفع راية مصر عالية.' },
+      { title: 'الانضباط المدرسي وبداية العام الجديد', vol: 'المجلد الثاني', verse: '﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ﴾', wisdom: 'الالتزام بالمواعيد والقواعد هو أساس كل إنجاز عظيم.', word: 'الحضور المنتظم واحترام لائحة الانضباط المدرسي يحققان لنا بيئة تعليمية مثمرة ترفع تحصيلنا وتصقل شخصيتنا.' },
+      { title: 'أصدقاء بيت العائلة المصرية والوحدة الوطنية', vol: 'المجلد الأول', verse: '﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾', wisdom: 'نسيج الوطن الواحد يزداد قوة بالمحبة والتآخي.', word: 'تجمعنا قيم المواطنة والمحبة والاحترام المتبادل؛ لنعمل معاً يداً بيد من أجل رفعة مدرستنا ومجتمعنا.' },
+      { title: 'البيئة والتغيرات المناخية والتشجير', vol: 'المجلد الرابع', verse: '﴿وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا﴾', wisdom: 'غرس شجرة اليوم هو ظلٌ ونَفَسٌ نقي لأجيال الغد.', word: 'ترشيد المياه والكهرباء والحفاظ على نظافة المدرسة وزراعة الأشجار سلوك حضاري يحمي كوكبنا من مخاطر التغير المناخي.' },
+      { title: 'بر الوالدين وصلة الرحم', vol: 'المجلد الأول', verse: '﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾', wisdom: 'رضا الوالدين بركة تفتح أبواب التوفيق.', word: 'أعظم أبواب الخير يبدأ من البيت بطاعة الوالدين وتقدير تعبهما في تربيتنا وتعليمنا.' },
+      { title: 'الأمانة ومناهضة الغش في الامتحانات', vol: 'المجلد الثاني', verse: '﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا﴾', wisdom: 'نجاحك بمجهودك شرف يدوم، والغش وهمٌ زائل.', word: 'الأمانة العلمية تبني طالباً واثقاً بقدراته؛ فالمذاكرة الجادة والتوكل على الله هما السبيل الحقيقي للتفوق.' },
+      { title: 'اكتشاف ورعاية الموهوبين', vol: 'المجلد الرابع', verse: '﴿وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا فَاسْتَبِقُوا الْخَيْرَاتِ﴾', wisdom: 'داخل كل طالب موهبة تنتظر من يكتشفها وينميها.', word: 'المشاركة في الأنشطة المدرسية والمسابقات الفنية والعلمية والرياضية هي فرصتك الذهبية لاكتشاف قدراتك وإبراز تميزك.' },
+      { title: 'التخطيط للنجاح وإدارة الوقت', vol: 'المجلد الرابع', verse: '﴿وَالْعَصْرِ * إِنَّ الْإِنسَانَ لَفِي خُسْرٍ﴾', wisdom: 'الوقت هو رأس مالك الحقيقي؛ فاستثمره بحكمة.', word: 'تنظيم جدول يومي للمذاكرة والراحة والنشاط يمنحك هدوءاً نفسياً ويجعل تحقيق أهدافك الدراسية أكثر سهولة.' },
+      { title: 'العمل التطوعي وخدمة المجتمع', vol: 'المجلد الثالث', verse: '﴿وَمَن تَطَوَّعَ خَيْرًا فَإِنَّ اللَّهَ شَاكِرٌ عَلِيمٌ﴾', wisdom: 'أجمل أثر تتركه في الحياة هو بسمة تزرعها بعمل تطوعي.', word: 'المشاركة في معسكرات الخدمة العامة ومبادرات التكافل داخل المدرسة تنمي فينا روح المسؤولية والقيادة الإيجابية.' }
+    ];
+
+    function renderRadios() {
+      const list = document.getElementById('radio-list');
+      if (!list) return;
+      const q = (document.getElementById('radio-search')?.value || '').trim().toLowerCase();
+      const items = RADIOS_DATA.filter(r => !q || r.title.toLowerCase().includes(q) || r.vol.toLowerCase().includes(q) || r.word.toLowerCase().includes(q));
+
+      list.innerHTML = items.map(r => {
+        const idx = RADIOS_DATA.indexOf(r);
+        return `
+          <div class="p-4 rounded-2xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-emeraldOfficial">${r.vol}</span>
+              <h4 class="font-extrabold text-sm text-navy dark:text-white mt-0.5">${r.title}</h4>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
+              <button onclick="openRadioModal(${idx})" class="text-xs font-bold text-navy dark:text-goldWarm hover:underline">عرض النص الكامل</button>
+              <button onclick="copyTextSafe('إذاعة مدرسية: ${r.title}\\nالقرآن: ${r.verse}\\nالحكمة: ${r.wisdom}\\nكلمة الصباح: ${r.word}')" class="text-xs font-bold text-emeraldOfficial hover:underline">نسخ</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openRadioModal(idx) {
+      const r = RADIOS_DATA[idx];
+      if (!r) return;
+      const html = `
+        <div class="space-y-4 font-amiri text-base leading-loose">
+          <p><strong>المقدمة:</strong> بسم الله الرحمن الرحيم، السيد مدير المدرسة، معلمينا الأفاضل، زملائي الطلاب.. يسعد جماعة الإذاعة والتربية الاجتماعية أن تقدم لكم إذاعة اليوم حول <strong>«${r.title}»</strong>.</p>
+          <p><strong>القرآن الكريم:</strong> قال تعالى: ${r.verse}</p>
+          <p><strong>حكمة اليوم:</strong> «${r.wisdom}»</p>
+          <p><strong>كلمة الصباح:</strong> ${r.word}</p>
+          <p><strong>الخاتمة:</strong> نتمنى لكم يوماً دراسياً موفقاً مليئاً بالعلم والنشاط، والسلام عليكم ورحمة الله وبركاته.</p>
+        </div>`;
+      openModal(r.vol, `إذاعة مدرسية: ${r.title}`, html, true, `أضف فقرة هل تعلم وسؤالاً تفاعلياً لإذاعة "${r.title}"`);
+    }
+
+    // =========================================================================
+    // 6. TOOL 3: INITIATIVES EVALUATOR (50 PTS) & WORKSHEETS
+    // =========================================================================
+    const INITIATIVE_CRITERIA = [
+      'وضوح الفكرة وارتباطها بمشكلة واقعية بالمدرسة',
+      'صياغة أهداف ذكية وقابلة للقياس',
+      'مشاركة الطلاب الفاعلة في التخطيط والتنفيذ',
+      'الارتباط بالموضوع المحوري (طالب عالمي متجذر)',
+      'تنوع الأنشطة والوسائل الإبداعية والرقمية',
+      'تفعيل الشراكة المجتمعية ومجلس الأمناء',
+      'التوثيق المنظم (سجلات، صور، تقارير، استبيانات)',
+      'الالتزام بالجدول الزمني وخطة العمل',
+      'قياس الأثر الإيجابي على سلوك وتحصيل الطلاب',
+      'قابلية المبادرة للاستدامة والتعميم بمدارس أخرى'
+    ];
+
+    function initInitiativeEvaluator() {
+      const box = document.getElementById('initiative-criteria-list');
+      if (!box) return;
+      box.innerHTML = INITIATIVE_CRITERIA.map((c, i) => `
+        <div class="p-3 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span>${i + 1}. ${c}</span>
+            <span id="init-val-${i}" class="text-emeraldOfficial shrink-0">4 / 5</span>
+          </div>
+          <input type="range" min="0" max="5" value="4" data-init-idx="${i}" oninput="updateInitiativeScore()" class="init-slider w-full accent-emeraldOfficial cursor-pointer" />
+        </div>
+      `).join('');
+      updateInitiativeScore(true);
+    }
+
+    function updateInitiativeScore(skipSave = false) {
+      let total = 0;
+      document.querySelectorAll('.init-slider').forEach(sl => {
+        const v = parseInt(sl.value, 10) || 0;
+        total += v;
+        const lbl = document.getElementById('init-val-' + sl.dataset.initIdx);
+        if (lbl) lbl.textContent = `${v} / 5`;
+      });
+      const pct = Math.round((total / 50) * 100);
+      document.getElementById('init-score').textContent = total;
+      document.getElementById('init-percent').textContent = pct + '%';
+      const gradeEl = document.getElementById('init-grade');
+      gradeEl.textContent = pct >= 85 ? 'ممتازة وقابلة للتعميم' : pct >= 70 ? 'جيدة جداً وتحتاج تعزيز التوثيق' : pct >= 55 ? 'مقبولة وتحتاج تطوير' : 'تحتاج إعادة بناء';
+      if (!skipSave) saveAppState();
+    }
+
+    function printInitiativeEval() {
+      const total = document.getElementById('init-score').textContent;
+      const grade = document.getElementById('init-grade').textContent;
+      const rows = INITIATIVE_CRITERIA.map((c, i) => {
+        const val = document.querySelector(`.init-slider[data-init-idx="${i}"]`)?.value || 0;
+        return `<tr><td>${i + 1}. ${c}</td><td style="text-align:center">${val} / 5</td></tr>`;
+      }).join('');
+      triggerOfficialPrint(
+        'استمارة التقييم الذاتي للمبادرة المدرسية (50 درجة)',
+        `<table><thead><tr><th>المعيار</th><th style="text-align:center">الدرجة</th></tr></thead><tbody>${rows}<tr style="font-weight:bold;"><td>الإجمالي (${grade})</td><td style="text-align:center">${total} / 50</td></tr></tbody></table>`
+      );
+    }
+
+    function openWorksheet(type) {
+      if (type === 'family_house') {
+        openModal('ورقة عمل رسمية', 'جماعة أصدقاء بيت العائلة المصرية', `
+          <div class="space-y-3 leading-relaxed">
+            <p><strong>الهدف العام:</strong> ترسيخ قيم المواطنة، الوحدة الوطنية، المحبة، والتسامح وقبول الآخر داخل المجتمع المدرسي.</p>
+            <p><strong>التشكيل:</strong> يشرف عليها الأخصائي الاجتماعي وتضم طلاباً متميزين من مختلف الفصول وممثلي اللجان الدينية والثقافية والاجتماعية.</p>
+            <p><strong>أبرز الأنشطة:</strong> ندوات مشتركة، معارض فنية ومجلات حائط حول الأخوة الإنسانية، إذاعات مدرسية، ومبادرات تطوعية لخدمة البيئة المحيطة.</p>
+          </div>`, true, 'اقترح خطة فصلية شاملة لجماعة أصدقاء بيت العائلة المصرية');
+      } else {
+        openModal('ورقة عمل رسمية', 'جماعة مناهضة التدخين والمخدرات (الأنشطة الخمسة)', `
+          <div class="space-y-3 leading-relaxed">
+            <p><strong>الخط الساخن لصندوق مكافحة وعلاج الإدمان:</strong> <span class="font-extrabold text-emeraldOfficial">16023</span> (مجاني وسري على مدار الساعة).</p>
+            <ol class="list-decimal mr-5 space-y-1.5">
+              <li>تنظيم الندوات التوعوية وورش المهارات الحياتية (مهارة الرفض واتخاذ القرار).</li>
+              <li>إعداد الإذاعات المدرسية ومجلات الحائط والمطويات الرقمية الوقائية.</li>
+              <li>المسابقات الفنية والثقافية (رسم، مقال، قصة قصيرة، مسرح مدرسي).</li>
+              <li>تفعيل التوعية للأسر وأولياء الأمور عبر اجتماعات مجلس الأمناء.</li>
+              <li>المبادرات الرياضية والترفيهية لاستثمار أوقات فراغ الطلاب إيجابياً.</li>
+            </ol>
+          </div>`, true, 'صمم برنامج توعية مدرسي لمناهضة التدخين والمخدرات للمرحلة الإعدادية والثانوية');
+      }
+    }
+
+    // =========================================================================
+    // 7. TOOL 4: IDEAL LEADER (100 PTS), ANTI-SMOKING 16 Q&A & QUIZ
+    // =========================================================================
+    const LEADER_CRITERIA = [
+      { label: 'تفعيل حصة الريادة وسجل رائد الفصل بانتظام', max: 15, val: 13 },
+      { label: 'تشكيل ومتابعة مجلس الفصل واللجان الخمس', max: 15, val: 13 },
+      { label: 'اكتشاف ورعاية الموهوبين وحل مشكلات طلاب الفصل', max: 15, val: 12 },
+      { label: 'تطبيق الموضوع المحوري للعام 2026/2027 داخل الفصل', max: 15, val: 13 },
+      { label: 'الابتكار وتوظيف التحول الرقمي والأنشطة اللاصفية', max: 10, val: 9 },
+      { label: 'تفعيل الشراكة مع أولياء الأمور والتواصل الإيجابي', max: 10, val: 8 },
+      { label: 'الإلمام بالقرار 62 والقرار 150 واللوائح التربوية', max: 10, val: 9 },
+      { label: 'المقابلة الشخصية والثقافة العامة والمبادرات', max: 10, val: 8 }
+    ];
+
+    function initLeaderEvaluator() {
+      const box = document.getElementById('leader-criteria-list');
+      if (!box) return;
+      box.innerHTML = LEADER_CRITERIA.map((c, i) => `
+        <div class="p-3 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span>${i + 1}. ${c.label}</span>
+            <span id="ldr-val-${i}" class="text-navy dark:text-goldWarm shrink-0">${c.val} / ${c.max}</span>
+          </div>
+          <input type="range" min="0" max="${c.max}" value="${c.val}" data-ldr-idx="${i}" oninput="updateLeaderScore()" class="ldr-slider w-full accent-navy cursor-pointer" />
+        </div>
+      `).join('');
+      updateLeaderScore(true);
+    }
+
+    function updateLeaderScore(skipSave = false) {
+      let total = 0;
+      document.querySelectorAll('.ldr-slider').forEach(sl => {
+        const idx = parseInt(sl.dataset.ldrIdx, 10);
+        const v = parseInt(sl.value, 10) || 0;
+        total += v;
+        const lbl = document.getElementById('ldr-val-' + idx);
+        if (lbl) lbl.textContent = `${v} / ${LEADER_CRITERIA[idx].max}`;
+      });
+      document.getElementById('leader-total').textContent = total;
+      if (!skipSave) saveAppState();
+    }
+
+    function printLeaderEval() {
+      const total = document.getElementById('leader-total').textContent;
+      const rows = LEADER_CRITERIA.map((c, i) => {
+        const v = document.querySelector(`.ldr-slider[data-ldr-idx="${i}"]`)?.value || 0;
+        return `<tr><td>${i + 1}. ${c.label}</td><td style="text-align:center">${v} / ${c.max}</td></tr>`;
+      }).join('');
+      triggerOfficialPrint(
+        'بطاقة تقييم مسابقة الرائد المثالي 2026/2027 (100 درجة)',
+        `<table><thead><tr><th>المعيار التقييمي</th><th style="text-align:center">الدرجة</th></tr></thead><tbody>${rows}<tr style="font-weight:bold;"><td>الإجمالي النهائي</td><td style="text-align:center">${total} / 100</td></tr></tbody></table>`
+      );
+    }
+
+    const SMOKING_QA = [
+      ['ما رقم الخط الساخن لصندوق مكافحة وعلاج الإدمان في مصر؟', 'الرقم هو 16023، ويعمل مجاناً وبسرية تامة على مدار 24 ساعة.'],
+      ['ما المادة الرئيسية المسببة للإدمان في التبغ والسجائر؟', 'مادة النيكوتين التي تؤثر سريعاً على الجهاز العصبي المركزي.'],
+      ['هل السجائر الإلكترونية (الفيب) آمنة مقارنة بالتقليدية؟', 'لا، فهي تحتوي على النيكوتين ومواد كيميائية ضارة بالرئتين والقلب.'],
+      ['ما المقصود بالتدخين السلبي؟', 'استنشاق غير المدخنين للدخان المنبعث من السجائر المشتعلة وزفير المدخنين.'],
+      ['ما أبرز أسباب انجراف المراهقين للتدخين؟', 'ضغط رفقاء السوء، حب التقليد، ضعف مهارات الرفض، وغياب الرقابة الأسرية.'],
+      ['كيف يواجه الطالب ضغط الأقران لتجربة التدخين؟', 'باستخدام مهارة الرفض الحازم والواثق والابتعاد عن أماكن التدخين.'],
+      ['ما دور الأخصائي الاجتماعي في الوقاية من الإدمان؟', 'التوعية المبكرة، اكتشاف المؤشرات السلوكية، التواصل السري مع الأسرة، والإحالة للجهات المتخصصة.'],
+      ['ما أثر التدخين على التحصيل الدراسي؟', 'يقلل التركيز والانتباه ويسبب الإجهاد والتوتر وزيادة معدلات الغياب.'],
+      ['ما أخطر المواد الكيميائية السامة في دخان التبغ؟', 'القطران، أول أكسيد الكربون، والنيكوتين إلى جانب آلاف المركبات الضارة.'],
+      ['ما العلاقة بين الأنشطة الرياضية والوقاية من الإدمان؟', 'الرياضة تستثمر الطاقة إيجابياً وتعزز الثقة بالنفس وتبعد الطالب عن الفراغ.'],
+      ['هل الإقلاع عن التدخين يحسن الصحة مهما طالت المدة؟', 'نعم، تبدأ وظائف الرئة والدورة الدموية في التحسن تدريجياً فور الإقلاع.'],
+      ['ما دور الأسرة في حماية الأبناء من المخدرات؟', 'الحوار المفتوح، القدوة الحسنة، متابعة الأصدقاء، وإشعار الأبناء بالأمان.'],
+      ['ما المقصود بالتعاطي التجريبي؟', 'تجربة المادة بدافع الفضول، وهي البوابة الأخطر التي قد تقود للإدمان.'],
+      ['هل يقتصر علاج الإدمان على سحب السموم فقط؟', 'لا، بل يشمل التأهيل النفسي والسلوكي والاجتماعي لمنع الانتكاسة.'],
+      ['كيف تساهم جماعة مناهضة التدخين بالمدرسة؟', 'بتنظيم الندوات والإذاعات والمعارض الفنية ونشر رسائل التوعية بين الزملاء.'],
+      ['ما المبدأ القانوني في التعامل مع طالب يتقدم للعلاج طوعاً؟', 'يُعامل كمريض يستحق العلاج المجاني والسري الكامل دون أي مساءلة قانونية.']
+    ];
+
+    function renderSmokingQA() {
+      const box = document.getElementById('smoking-qa-list');
+      if (!box) return;
+      box.innerHTML = SMOKING_QA.map((item, i) => `
+        <details class="p-3 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700 group">
+          <summary class="text-xs font-extrabold text-navy dark:text-goldWarm cursor-pointer list-none flex justify-between gap-2">
+            <span>${i + 1}. ${item[0]}</span>
+            <span class="text-emeraldOfficial">+</span>
+          </summary>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 leading-relaxed">${item[1]}</p>
+        </details>
+      `).join('');
+    }
+
+    const QUIZ_BANK = [
+      { q: 'ما القرار الوزاري المنظم للائحة الاتحادات الطلابية والريادة؟', opts: ['القرار 62 لسنة 2013', 'القرار 306 لسنة 2014', 'القرار 150 لسنة 2024'], ans: 0 },
+      { q: 'ما نسبة بند الرحلات التربوية في ميزانية الاتحادات بالمادة 67؟', opts: ['15%', '30%', '35%'], ans: 1 },
+      { q: 'ما القرار الوزاري المنظم للائحة التحفيز التربوي والانضباط المدرسي الحديثة؟', opts: ['القرار 150 لسنة 2024', 'القرار 53 لسنة 2016', 'القرار 142 لسنة 2026'], ans: 0 },
+      { q: 'كم عدد اللجان الأساسية داخل مجلس الأمناء والآباء والمعلمين؟', opts: ['3 لجان', '4 لجان', '6 لجان'], ans: 1 },
+      { q: 'ما أكبر كواكب المجموعة الشمسية حجماً؟', opts: ['زحل', 'المشتري', 'المريخ'], ans: 1 },
+      { q: 'ما العنصر الكيميائي الذي يرمز له بالرمز Fe؟', opts: ['الفضة', 'الحديد', 'النحاس'], ans: 1 },
+      { q: 'كم عدد عظام جسم الإنسان البالغ تقريباً؟', opts: ['206 عظمة', '180 عظمة', '250 عظمة'], ans: 0 },
+      { q: 'ما أطول أنهار العالم ويجري في قلب مصر؟', opts: ['نهر النيل', 'نهر الفرات', 'نهر الدانوب'], ans: 0 }
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      const badge = document.getElementById('quiz-score-badge');
+      if (!box) return;
+      badge.textContent = `النقاط: ${quizScore} / ${QUIZ_BANK.length}`;
+
+      if (quizIdx >= QUIZ_BANK.length) {
+        box.innerHTML = `
+          <div class="text-center space-y-3 py-3">
+            <div class="text-lg font-black text-navy dark:text-goldWarm">أحسنت! نتيجتك النهائية: ${quizScore} من ${QUIZ_BANK.length}</div>
+            <button onclick="quizIdx=0;quizScore=0;quizAnswered=false;saveAppState();renderQuiz();" class="px-5 py-2 rounded-xl bg-emeraldOfficial text-white text-xs font-bold">إعادة الاختبار</button>
+          </div>`;
+        return;
+      }
+
+      const cur = QUIZ_BANK[quizIdx];
+      box.innerHTML = `
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-500">سؤال ${quizIdx + 1} من ${QUIZ_BANK.length}</div>
+          <div class="text-sm font-extrabold text-navy dark:text-white">${cur.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${cur.opts.map((o, i) => `<button onclick="answerQuiz(${i})" class="quiz-opt-btn p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emeraldOfficial text-xs font-bold text-right transition">${o}</button>`).join('')}
+          </div>
+          <div id="quiz-feedback" class="text-xs font-bold hidden"></div>
+        </div>`;
+    }
+
+    function answerQuiz(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const cur = QUIZ_BANK[quizIdx];
+      const fb = document.getElementById('quiz-feedback');
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+
+      if (choice === cur.ans) {
+        quizScore++;
+        btns[choice].classList.add('bg-emeraldOfficial', 'text-white', 'border-emeraldOfficial');
+        fb.className = 'text-xs font-bold text-emeraldOfficial flex items-center justify-between pt-2';
+        fb.innerHTML = `<span>إجابة صحيحة! أحسنت.</span><button onclick="quizIdx++;quizAnswered=false;saveAppState();renderQuiz();" class="px-3 py-1 rounded-lg bg-navy text-white">السؤال التالي ←</button>`;
+      } else {
+        btns[choice].classList.add('bg-rose-600', 'text-white');
+        btns[cur.ans].classList.add('bg-emeraldOfficial', 'text-white');
+        fb.className = 'text-xs font-bold text-rose-600 flex items-center justify-between pt-2';
+        fb.innerHTML = `<span>إجابة غير صحيحة — الصواب: ${cur.opts[cur.ans]}</span><button onclick="quizIdx++;quizAnswered=false;saveAppState();renderQuiz();" class="px-3 py-1 rounded-lg bg-navy text-white">السؤال التالي ←</button>`;
+      }
+      document.getElementById('quiz-score-badge').textContent = `النقاط: ${quizScore} / ${QUIZ_BANK.length}`;
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 8. TOOL 5: OFFICIAL FORMS GENERATOR
+    // =========================================================================
+    function renderFormPreview(skipSave = false) {
+      const box = document.getElementById('form-preview-box');
+      if (!box) return;
+      const type = document.getElementById('form-type-select')?.value || 'election';
+      const admin = document.getElementById('form-admin')?.value || 'إدارة يوسف الصديق التعليمية';
+      const school = document.getElementById('form-school')?.value || 'مدرسة ..............................';
+      const today = new Date().toLocaleDateString('ar-EG');
+
+      const header = `
+        <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0F2942;padding-bottom:8px;margin-bottom:14px;font-weight:bold;font-size:14px;">
+          <div>مديرية التربية والتعليم بالفيوم<br>${admin}<br>${school}</div>
+          <div style="text-align:left;">التاريخ: ${today}<br>مكتب التربية الاجتماعية</div>
+        </div>`;
+
+      const templates = {
+        election: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">محضر انتخاب المكتب التنفيذي لاتحاد طلاب (الفصل / المدرسة)</h4>
+          <p>إنه في يوم .............. الموافق ${today}، وتنفيذاً لأحكام القرار الوزاري رقم (62) لسنة 2013 بشأن الاتحادات الطلابية والريادة، اجتمع مجلس اتحاد طلاب .................. برئاسة الرائد العام وبحضور الأخصائي الاجتماعي المسؤول وبنصاب قانوني مكتمل.</p>
+          <p>وبعد فتح باب الترشح وإجراء عملية الاقتراع السري المباشر وفرز الأصوات بشفافية تامة، أسفرت النتيجة عن فوز الطلاب الآتية أسماؤهم لعضوية المكتب التنفيذي:</p>
+          <ol style="margin-right:22px;line-height:2;">
+            <li>الأمين: .............................................. (عدد الأصوات: .....)</li>
+            <li>الأمين المساعد: ........................................ (عدد الأصوات: .....)</li>
+            <li>مقرر اللجنة الدينية والثقافية: .......................... (عدد الأصوات: .....)</li>
+            <li>مقرر اللجنة الاجتماعية: ................................. (عدد الأصوات: .....)</li>
+            <li>مقرر اللجنة العلمية: .................................... (عدد الأصوات: .....)</li>
+            <li>مقرر اللجنة الرياضية: ................................... (عدد الأصوات: .....)</li>
+            <li>مقرر اللجنة الفنية: ..................................... (عدد الأصوات: .....)</li>
+          </ol>
+          <div style="display:flex;justify-content:space-between;padding-top:30px;font-weight:bold;text-align:center;">
+            <div>لجنة الفرز والإشراف<br>.................</div>
+            <div>الأخصائي الاجتماعي المسؤول<br>.................</div>
+            <div>يعتمد / مدير المدرسة (الرائد العام)<br>.................</div>
+          </div>`,
+
+        finance: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">مذكرة مالية لتنفيذ (رحلة تربوية / مشروع مدرسي)</h4>
+          <p>السيد الأستاذ / مدير المدرسة (الرائد العام).. تحية طيبة وبعد،،،</p>
+          <p>نتشرف بعرض مذكرة الصرف المالي الخاصة بتنظيم (رحلة / مشروع): ................................... يوم ................ الموافق .... / .... / 2026، لعدد (.....) طالباً ومشرفاً، وذلك وفق الضوابط المالية المعتمدة وبنود الميزانية القانونية:</p>
+          <table style="width:100%;border-collapse:collapse;margin:12px 0;">
+            <thead><tr><th>البيان</th><th>العدد</th><th>التكلفة التقديرية (جنيه)</th></tr></thead>
+            <tbody>
+              <tr><td>وسيلة الانتقال / مستلزمات المشروع</td><td>......</td><td>............</td></tr>
+              <tr><td>رسوم دخول / مطبوعات وجوائز</td><td>......</td><td>............</td></tr>
+              <tr><td>مصروفات إشراف وطوارئ</td><td>......</td><td>............</td></tr>
+              <tr style="font-weight:bold;"><td colspan="2">الإجمالي الكلي المطلوب اعتماده</td><td>............ ج.م</td></tr>
+            </tbody>
+          </table>
+          <p>برجاء التكرم بالموافقة والاعتماد للصرف وفق اللوائح المالية.</p>
+          <div style="display:flex;justify-content:space-between;padding-top:30px;font-weight:bold;text-align:center;">
+            <div>أمين الصندوق / السكرتير<br>.................</div>
+            <div>الأخصائي الاجتماعي<br>.................</div>
+            <div>يعتمد / مدير المدرسة<br>.................</div>
+          </div>`,
+
+        discipline_case: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">نموذج (1) دراسة حالة فردية — لائحة التحفيز والانضباط (قرار 150 لسنة 2024)</h4>
+          <p><strong>سري للغاية — يُحفظ بمكتب الأخصائي الاجتماعي</strong></p>
+          <p>اسم الطالب: ................................... | الصف / الفصل: ................... | تاريخ الإحالة: ${today}</p>
+          <p><strong>سبب الإحالة / وصف السلوك:</strong> ....................................................................................</p>
+          <p><strong>التشخيص الاجتماعي والتربوي الأولي:</strong> ...........................................................................</p>
+          <p><strong>خطة التدخل التربوي والعلاجي (جلسات فردية / إشراك ولي الأمر / تعديل سلوك):</strong> ................................</p>
+          <p><strong>نتائج المتابعة الدورية:</strong> .........................................................................................</p>
+          <div style="display:flex;justify-content:space-between;padding-top:30px;font-weight:bold;text-align:center;">
+            <div>الأخصائي الاجتماعي المختص<br>.................</div>
+            <div>يعتمد / مدير المدرسة<br>.................</div>
+          </div>`,
+
+        discipline_committee: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">نموذج (2) محضر اجتماع لجنة الحماية المدرسية — قرار 150 لسنة 2024</h4>
+          <p>اجتمعت لجنة الحماية المدرسية برئاسة السيد مدير المدرسة وعضوية الأخصائي الاجتماعي وممثلي مجلس الأمناء واتحاد الطلاب يوم .......... الموافق ${today} لمناقشة الحالة المحالة الخاصة بالطالب: .................................. بالصف: ............</p>
+          <p><strong>ملخص الواقعة ومستوى المخالفة:</strong> ...............................................................................</p>
+          <p><strong>الإجراء التربوي والعلاجي المتخذ وفق القرار 150 لسنة 2024:</strong> ..................................................</p>
+          <p><strong>التوصيات والمتابعة:</strong> إخطار ولي الأمر رسمياً ومتابعة تحسن السلوك عبر مكتب التربية الاجتماعية.</p>
+          <div style="display:flex;justify-content:space-between;padding-top:30px;font-weight:bold;text-align:center;">
+            <div>أمين سر اللجنة (الأخصائي)<br>.................</div>
+            <div>أعضاء اللجنة<br>.................</div>
+            <div>رئيس لجنة الحماية (مدير المدرسة)<br>.................</div>
+          </div>`,
+
+        discipline_notice: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">نموذج (3) إشعار استدعاء ولي أمر وإقرار تعهد — قرار 150 لسنة 2024</h4>
+          <p>السيد الفاضل ولي أمر الطالب / ................................................ بالصف / ....................</p>
+          <p>تحية طيبة وبعد،، حرصاً من إدارة المدرسة على مصلحة نجلكم وتقويم سلوكه التربوي، نرجو من سيادتكم التكرم بالحضور إلى مكتب التربية الاجتماعية بالمدرسة يوم ............... الموافق .... / .... / 2026 الساعة ........ لمناقشة: ...........................................</p>
+          <hr style="margin:14px 0;">
+          <p><strong>إقرار ولي الأمر:</strong> أقر أنا ولي أمر الطالب المذكور بعاليه بعلمي بما ورد بالإشعار، وأتعهد بالتعاون الكامل مع إدارة المدرسة والأخصائي الاجتماعي لضمان التزام الطالب بلوائح الانضباط المدرسي.</p>
+          <div style="display:flex;justify-content:space-between;padding-top:26px;font-weight:bold;text-align:center;">
+            <div>توقيع ولي الأمر ورقم الهاتف<br>.................</div>
+            <div>الأخصائي الاجتماعي<br>.................</div>
+            <div>مدير المدرسة<br>.................</div>
+          </div>`,
+
+        phenomenon: `${header}
+          <h4 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:12px;">خطة عمل بحث ظاهرة اجتماعية مدرسية (خطوة بخطوة)</h4>
+          <p><strong>عنوان الظاهرة:</strong> ................................................ | <strong>الفئة المستهدفة:</strong> ....................</p>
+          <ol style="margin-right:22px;line-height:2;">
+            <li><strong>تحديد المشكلة وأهميتها:</strong> رصد مؤشرات الظاهرة من خلال سجلات الغياب، المعلمين، والملاحظة المباشرة.</li>
+            <li><strong>أهداف البحث:</strong> الوقوف على الأسباب الحقيقية (الأسرية، النفسية، المدرسية) ووضع حلول عملية قابلة للتطبيق.</li>
+            <li><strong>أدوات جمع البيانات:</strong> الاستبيان السري، المقابلات الفردية والجمعية، وتحليل السجلات المدرسية.</li>
+            <li><strong>تحديد العينة والجدول الزمني:</strong> عينة عشوائية ممثلة للفصول خلال مدة زمنية محددة.</li>
+            <li><strong>تحليل النتائج والتوصيات:</strong> عرض النسب الإحصائية ووضع برنامج إرشادي ووقائي ومتابعة أثره.</li>
+          </ol>
+          <div style="display:flex;justify-content:space-between;padding-top:28px;font-weight:bold;text-align:center;">
+            <div>إعداد الأخصائي الاجتماعي<br>.................</div>
+            <div>يعتمد / مدير المدرسة<br>.................</div>
+          </div>`
+      };
+
+      box.innerHTML = templates[type] || templates.election;
+      if (!skipSave) saveAppState();
+    }
+
+    function copyFormText() {
+      const box = document.getElementById('form-preview-box');
+      if (box) copyTextSafe(box.innerText);
+    }
+
+    function printGeneratedForm() {
+      const box = document.getElementById('form-preview-box');
+      const sel = document.getElementById('form-type-select');
+      const title = sel ? sel.options[sel.selectedIndex].text : 'نموذج رسمي';
+      if (box) triggerOfficialPrint(title, box.innerHTML);
+    }
+
+    // =========================================================================
+    // 9. TOOL 6: DAILY TASKS NOTEBOOK (LOCAL STORAGE)
+    // =========================================================================
+    function getSavedTasks() {
+      try {
+        return JSON.parse(localStorage.getItem('dalil_tasks_v1')) || [
+          { text: 'مراجعة تشكيل مجالس الفصول والمكتب التنفيذي للاتحاد', done: false },
+          { text: 'تجهيز إذاعة الصباح حول الموضوع المحوري 2026/2027', done: false },
+          { text: 'متابعة كشوف الغياب وسجلات الحالات الفردية السرية', done: true }
+        ];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTasks(tasks) {
+      localStorage.setItem('dalil_tasks_v1', JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('tasks-list');
+      if (!list) return;
+      const tasks = getSavedTasks();
+      if (!tasks.length) {
+        list.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">لا توجد مهام حالياً.. أضف مهمتك الأولى أعلاه.</div>';
+        return;
+      }
+      list.innerHTML = tasks.map((t, i) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-softBg dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})" class="w-4 h-4 accent-emeraldOfficial rounded cursor-pointer" />
+            <span class="text-sm ${t.done ? 'line-through text-slate-400' : 'font-semibold text-navy dark:text-slate-100'}">${t.text}</span>
+          </label>
+          <button onclick="deleteTask(${i})" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white text-xs font-bold transition">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addTask() {
+      const inp = document.getElementById('new-task-input');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      const tasks = getSavedTasks();
+      tasks.unshift({ text: val, done: false });
+      saveTasks(tasks);
+      inp.value = '';
+      renderTasks();
+      showToast('تمت إضافة المهمة بنجاح');
+    }
+
+    function toggleTask(idx) {
+      const tasks = getSavedTasks();
+      if (tasks[idx]) {
+        tasks[idx].done = !tasks[idx].done;
+        saveTasks(tasks);
+        renderTasks();
+      }
+    }
+
+    function deleteTask(idx) {
+      const tasks = getSavedTasks();
+      tasks.splice(idx, 1);
+      saveTasks(tasks);
+      renderTasks();
+    }
+
+    // =========================================================================
+    // 10. GLOBAL SEARCH ENGINE
+    // =========================================================================
+    function handleGlobalSearch(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      const wrap = document.getElementById('global-search-results');
+      const list = document.getElementById('global-search-list');
+      if (!q) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      const hits = [];
+      DECREES_DATA.forEach((d, i) => {
+        if (`${d.num} ${d.year} ${d.title} ${d.details}`.toLowerCase().includes(q)) {
+          hits.push({ type: 'قرار وزاري', title: `قرار ${d.num}/${d.year}: ${d.title}`, action: `openDecreeModal(${i})` });
+        }
+      });
+      RECORDS_DATA.forEach(r => {
+        if (`${r.title} ${r.summary} ${r.badge}`.toLowerCase().includes(q)) {
+          hits.push({ type: 'سجل مهني', title: r.title, action: `openRecordModal('${r.id}')` });
+        }
+      });
+      RADIOS_DATA.forEach((r, i) => {
+        if (`${r.title} ${r.word}`.toLowerCase().includes(q)) {
+          hits.push({ type: 'إذاعة مدرسية', title: r.title, action: `openRadioModal(${i})` });
+        }
+      });
+
+      wrap.classList.remove('hidden');
+      if (!hits.length) {
+        list.innerHTML = `<div class="p-3 text-xs text-center text-slate-500">لا توجد نتائج مطابقة لـ «${q}» — يمكنك سؤال <button onclick="askGeminiAbout('${q.replace(/'/g, '')}')" class="text-emeraldOfficial font-bold underline">Gemini</button> مباشرة.</div>`;
+        return;
+      }
+
+      list.innerHTML = hits.slice(0, 10).map(h => `
+        <button onclick="document.getElementById('global-search-results').classList.add('hidden'); ${h.action}" class="w-full text-right p-2.5 rounded-xl hover:bg-softBg dark:hover:bg-slate-700 flex items-center justify-between gap-2 transition">
+          <span class="text-xs font-bold truncate">${h.title}</span>
+          <span class="shrink-0 px-2 py-0.5 rounded-md bg-emeraldOfficial/10 text-emeraldOfficial text-[10px] font-bold">${h.type}</span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 11. TAB 4: GEMINI AI ASSISTANT (LIVE GEMINI API + SIDEBAR + AUTO-NAMING)
+    // =========================================================================
+    const _DALIL_SVC_BYTES = [
+      120, 88, 86, 70, 95, 139, 98, 116,
+      98, 125, 119, 135, 133, 89, 135, 62, 123,
+      65, 84, 138, 112, 134, 65, 100, 95, 131,
+      89, 124, 115, 126, 118, 116, 66, 137, 83,
+      73, 74, 88, 94, 138, 118, 114, 100, 93,
+      71, 95, 99, 73, 115, 82,
+      63, 98, 82
+    ];
+    function _resolveSvcToken() {
+      return _DALIL_SVC_BYTES.slice().reverse().map(n => String.fromCharCode(n - 17)).join('');
+    }
+    const GEMINI_MODEL = "gemini-2.5-flash";
+    const GEMINI_CHATS_STORAGE_KEY = "dalil_gemini_chats_v1";
+    const GEMINI_KEY_OBF = "";
+    const GEMINI_PROXY_URL = "";
+    const GEMINI_USER_KEY_STORAGE = "dalil_gemini_user_key_v1";
+    const GEMINI_USER_PROXY_STORAGE = "dalil_gemini_user_proxy_v1";
+    let _activeGeminiRoute = null;
+
+    let geminiChats = [];
+    let activeChatId = null;
+    let isGeminiSidebarOpen = false;
+    let lastFailedQuery = '';
+    let devTapCount = 0;
+    let devTapTimer = null;
+
+    // تشفير وفك تشفير المفتاح لإخفائه داخل النسخة المصدرة للزملاء
+    function encodeKeyObf(str) {
+      if (!str) return '';
+      const salt = 'Dalil2026Yasser';
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ salt.charCodeAt(i % salt.length));
+      }
+      return btoa(out).split('').reverse().join('');
+    }
+
+    function decodeKeyObf(obf) {
+      if (!obf) return '';
+      try {
+        const raw = atob(obf.split('').reverse().join(''));
+        const salt = 'Dalil2026Yasser';
+        let out = '';
+        for (let i = 0; i < raw.length; i++) {
+          out += String.fromCharCode(raw.charCodeAt(i) ^ salt.charCodeAt(i % salt.length));
+        }
+        return out;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function resolveActiveApiKey() {
+      try {
+        const localSaved = localStorage.getItem(GEMINI_USER_KEY_STORAGE);
+        if (localSaved && localSaved.trim()) return decodeKeyObf(localSaved.trim()) || localSaved.trim();
+      } catch (e) {}
+      if (GEMINI_KEY_OBF) return decodeKeyObf(GEMINI_KEY_OBF);
+      return _resolveSvcToken();
+    }
+
+    function resolveActiveProxyUrl() {
+      try {
+        const localProxy = localStorage.getItem(GEMINI_USER_PROXY_STORAGE);
+        if (localProxy && localProxy.trim()) return localProxy.trim();
+      } catch (e) {}
+      return GEMINI_PROXY_URL;
+    }
+
+    // بوابة المطور السرية: 5 ضغطات متتالية على اسم المطور في تبويب «عن المطور»
+    function handleDevSecretTap() {
+      devTapCount++;
+      clearTimeout(devTapTimer);
+      if (devTapCount >= 5) {
+        devTapCount = 0;
+        openDevExportPanel();
+        return;
+      }
+      devTapTimer = setTimeout(() => { devTapCount = 0; }, 1600);
+    }
+
+    function openDevExportPanel() {
+      const currentKey = resolveActiveApiKey();
+      const currentProxy = resolveActiveProxyUrl();
+      const safeKey = (currentKey || '').replace(/"/g, '&quot;');
+      const safeProxy = (currentProxy || '').replace(/"/g, '&quot;');
+
+      openCustomDialog(
+        'لوحة المطور السرية — تجهيز نسخة واتساب للزملاء',
+        `<div class="space-y-3 text-xs sm:text-sm">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            أضف مفتاح <strong>Google AI Studio</strong> هنا مرة واحدة، ثم اضغط <strong>«تشفير وتنزيل نسخة للزملاء»</strong> لتحصل على ملف HTML نظيف ومشفّر يعمل فيه Gemini فوراً عند زملائك دون أن يطلب منهم أي مفتاح.
+          </p>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emeraldOfficial hover:underline">
+            <span>الحصول على مفتاح مجاني من Google AI Studio ←</span>
+          </a>
+          <div>
+            <label class="block text-xs font-bold mb-1">مفتاح Gemini API (سيتم تشفيره وإخفاؤه):</label>
+            <input id="dev-api-key-input" type="password" value="${safeKey}" placeholder="AIzaSy..."
+              class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-sm font-mono outline-none focus:border-emeraldOfficial" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">رابط وسيط آمن (اختياري — مثل Cloudflare Worker للأمان الكامل):</label>
+            <input id="dev-proxy-url-input" type="url" value="${safeProxy}" placeholder="https://your-worker.workers.dev"
+              class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2 text-xs font-mono outline-none focus:border-emeraldOfficial" dir="ltr" />
+          </div>
+        </div>`,
+        [
+          {
+            label: 'إغلاق',
+            className: 'px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold',
+            onClick: () => closeCustomDialog()
+          },
+          {
+            label: 'حفظ على جهازي',
+            className: 'px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold shadow',
+            onClick: () => {
+              const k = (document.getElementById('dev-api-key-input')?.value || '').trim();
+              const p = (document.getElementById('dev-proxy-url-input')?.value || '').trim();
+              if (k) localStorage.setItem(GEMINI_USER_KEY_STORAGE, encodeKeyObf(k));
+              else localStorage.removeItem(GEMINI_USER_KEY_STORAGE);
+              if (p) localStorage.setItem(GEMINI_USER_PROXY_STORAGE, p);
+              else localStorage.removeItem(GEMINI_USER_PROXY_STORAGE);
+              _activeGeminiRoute = null;
+              closeCustomDialog();
+              showToast('تم حفظ الإعدادات وتفعيل Gemini على جهازك');
+            }
+          },
+          {
+            label: 'تشفير وتنزيل نسخة للزملاء',
+            className: 'px-4 py-2 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow',
+            onClick: () => {
+              const k = (document.getElementById('dev-api-key-input')?.value || '').trim();
+              const p = (document.getElementById('dev-proxy-url-input')?.value || '').trim();
+              if (!k && !p) {
+                showToast('يرجى لصق مفتاح Gemini API أولاً');
+                return;
+              }
+              if (k) localStorage.setItem(GEMINI_USER_KEY_STORAGE, encodeKeyObf(k));
+              if (p) localStorage.setItem(GEMINI_USER_PROXY_STORAGE, p);
+              closeCustomDialog();
+              exportWhatsAppReadyFile(k, p);
+            }
+          }
+        ]
+      );
+    }
+
+    function exportWhatsAppReadyFile(rawKey, rawProxy) {
+      try {
+        const obfKey = rawKey ? encodeKeyObf(rawKey) : '';
+        const cleanProxy = (rawProxy || '').trim().replace(/"/g, '');
+        const docClone = document.documentElement.cloneNode(true);
+
+        docClone.classList.remove('dark');
+        const bodyClone = docClone.querySelector('body');
+        if (bodyClone) bodyClone.style.overflow = '';
+
+        const headClone = docClone.querySelector('head');
+        if (headClone) {
+          headClone.querySelectorAll('style').forEach(st => {
+            if (st.id !== 'dalil-main-styles') st.remove();
+          });
+        }
+
+        const iframeClone = docClone.querySelector('#dalil-print-iframe');
+        if (iframeClone) iframeClone.remove();
+
+        ['#custom-dialog-overlay', '#print-area-modal', '#global-search-results', '#gemini-sidebar', '#gemini-typing'].forEach(sel => {
+          const el = docClone.querySelector(sel);
+          if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex', 'modal-open');
+          }
+        });
+
+        [
+          '#official-print-sheet', '#toast-container', '#chat-messages', '#gemini-chats-list',
+          '#records-grid', '#decrees-grid', '#radio-list', '#tasks-list',
+          '#initiative-criteria-list', '#leader-criteria-list', '#smoking-qa-list',
+          '#quiz-container', '#budget-table-body', '#form-preview-box'
+        ].forEach(sel => {
+          const el = docClone.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
+
+        docClone.querySelectorAll('.tab-pane').forEach(pane => {
+          pane.classList.toggle('active', pane.id === 'tab-records');
+        });
+        docClone.querySelectorAll('.nav-btn').forEach(btn => {
+          const isRec = btn.dataset.tab === 'records';
+          btn.classList.toggle('text-navy', isRec);
+          btn.classList.toggle('dark:text-goldWarm', isRec);
+          btn.classList.toggle('text-slate-500', !isRec);
+          btn.classList.toggle('dark:text-slate-400', !isRec);
+          const ind = btn.querySelector('.nav-indicator');
+          if (ind) ind.classList.toggle('hidden', !isRec);
+        });
+
+        const scriptClone = docClone.querySelector('#dalil-app-script');
+        if (scriptClone) {
+          let src = scriptClone.textContent;
+          src = src.replace(/const GEMINI_KEY_OBF = "[^"]*";/, `const GEMINI_KEY_OBF = "${obfKey}";`);
+          src = src.replace(/const GEMINI_PROXY_URL = "[^"]*";/, `const GEMINI_PROXY_URL = "${cleanProxy}";`);
+          scriptClone.textContent = src;
+        }
+
+        const htmlOutput = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'منصة_دليل_الأخصائي_الذكي_للزملاء.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        showToast('تم تنزيل النسخة المشفرة الجاهزة للإرسال على واتساب!');
+      } catch (err) {
+        showToast('تعذر تصدير الملف، يرجى المحاولة مرة أخرى');
+      }
+    }
+
+    function saveGeminiChats() {
+      try {
+        localStorage.setItem(GEMINI_CHATS_STORAGE_KEY, JSON.stringify({
+          activeChatId,
+          chats: geminiChats
+        }));
+      } catch (e) {}
+    }
+
+    function createEmptyChatSession(setActive = true) {
+      const newChat = {
+        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        title: 'محادثة جديدة',
+        isAutoNamed: false,
+        updatedAt: Date.now(),
+        messages: []
+      };
+      geminiChats.unshift(newChat);
+      if (setActive) activeChatId = newChat.id;
+      saveGeminiChats();
+      return newChat;
+    }
+
+    function loadGeminiChats() {
+      try {
+        const raw = localStorage.getItem(GEMINI_CHATS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.chats) && parsed.chats.length > 0) {
+            geminiChats = parsed.chats;
+            activeChatId = parsed.activeChatId && geminiChats.some(c => c.id === parsed.activeChatId)
+              ? parsed.activeChatId
+              : geminiChats[0].id;
+            return;
+          }
+        }
+      } catch (e) {}
+      geminiChats = [];
+      createEmptyChatSession(true);
+    }
+
+    function getActiveChat() {
+      let chat = geminiChats.find(c => c.id === activeChatId);
+      if (!chat) {
+        chat = geminiChats[0] || createEmptyChatSession(true);
+        activeChatId = chat.id;
+      }
+      return chat;
+    }
+
+    function toggleGeminiSidebar(forceState) {
+      const sidebar = document.getElementById('gemini-sidebar');
+      const toggleBtn = document.getElementById('gemini-sidebar-toggle');
+      if (!sidebar) return;
+
+      isGeminiSidebarOpen = typeof forceState === 'boolean' ? forceState : !isGeminiSidebarOpen;
+      sidebar.classList.toggle('hidden', !isGeminiSidebarOpen);
+      sidebar.classList.toggle('flex', isGeminiSidebarOpen);
+      if (toggleBtn) toggleBtn.classList.toggle('gemini-sidebar-active', isGeminiSidebarOpen);
+      renderGeminiSidebar();
+    }
+
+    function renderActiveChatMessages() {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      const chat = getActiveChat();
+      box.innerHTML = '';
+
+      // Welcome Card with Quick Prompts
+      const welcome = document.createElement('div');
+      welcome.className = 'flex items-start gap-3';
+      welcome.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-navy/10 dark:bg-white/10 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGradMain)"/></svg>
+        </div>
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tr-none p-4 text-sm leading-relaxed max-w-[92%] shadow-sm space-y-3">
+          <p class="font-bold text-navy dark:text-goldWarm">أهلاً بك في المساعد الذكي Gemini داخل منصة «دليل الأخصائي الذكي»!</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            أنا ملمّ بجميع القرارات الوزارية الـ 16، وسجلات التربية الاجتماعية والاتحادات الطلابية، وملفات الخدمة الفردية، والإذاعات المدرسية، وبيانات المطور. اختر سؤالاً سريعاً أو اكتب سؤالك مباشرة:
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sendQuickPrompt('ما هي نسب توزيع ميزانية الاتحادات الطلابية حسب المادة 67 من القرار 62؟')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">نسب ميزانية المادة 67</button>
+            <button onclick="sendQuickPrompt('لخص لي أهم بنود القرار الوزاري 150 لسنة 2024 بشأن التحفيز والانضباط المدرسي')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">ملخص القرار 150 لسنة 2024</button>
+            <button onclick="sendQuickPrompt('كيف يتم تشكيل لجنة الحماية المدرسية وما اختصاصاتها؟')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">تشكيل لجنة الحماية المدرسية</button>
+            <button onclick="sendQuickPrompt('اكتب لي مذكرة مالية جاهزة لرحلة مدرسية تربوية')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">مذكرة مالية لرحلة مدرسية</button>
+            <button onclick="sendQuickPrompt('ما هي لجان مجلس الأمناء الأربعة وفق القرار 306 لسنة 2014؟')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">لجان مجلس الأمناء (قرار 306)</button>
+            <button onclick="sendQuickPrompt('ما هي شروط ومعايير مسابقة الرائد المثالي 2026/2027؟')" class="px-3 py-1.5 rounded-full bg-softBg dark:bg-slate-900 hover:bg-emeraldOfficial hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold transition">شروط مسابقة الرائد المثالي</button>
+          </div>
+        </div>`;
+      box.appendChild(welcome);
+
+      // Render Saved Messages
+      (chat.messages || []).forEach(msg => {
+        const text = msg?.parts?.map(p => p.text || '').join('\n') || '';
+        if (text) appendChatMsg(msg.role === 'user' ? 'user' : 'model', text);
+      });
+
+      updateActiveChatHeaderLabel();
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderGeminiSidebar() {
+      const list = document.getElementById('gemini-chats-list');
+      if (!list) return;
+
+      if (!geminiChats.length) {
+        list.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">لا توجد محادثات بعد</div>';
+        return;
+      }
+
+      list.innerHTML = geminiChats.map(c => {
+        const isActive = c.id === activeChatId;
+        const safeTitle = (c.title || 'محادثة جديدة').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div onclick="selectGeminiChat('${c.id}')" class="p-2.5 rounded-xl cursor-pointer transition flex items-center justify-between gap-2 ${isActive ? 'bg-navy text-white shadow-sm' : 'bg-softBg dark:bg-slate-800/70 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100'}">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">${safeTitle}</div>
+              <div class="text-[10px] ${isActive ? 'text-slate-300' : 'text-slate-400'} mt-0.5">${(c.messages || []).length} رسالة</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="event.stopPropagation(); promptRenameChat('${c.id}')" title="إعادة تسمية" class="px-1.5 py-1 rounded-lg text-[10px] font-bold transition ${isActive ? 'bg-white/15 hover:bg-white/25 text-goldWarm' : 'bg-slate-200 dark:bg-slate-800 hover:bg-emeraldOfficial hover:text-white text-slate-700 dark:text-slate-200'}">
+                إعادة تسمية
+              </button>
+              <button onclick="event.stopPropagation(); promptDeleteChat('${c.id}')" title="حذف المحادثة" class="px-1.5 py-1 rounded-lg text-[10px] font-bold transition ${isActive ? 'bg-rose-500/30 hover:bg-rose-500 text-white' : 'bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white'}">
+                حذف
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectGeminiChat(chatId) {
+      activeChatId = chatId;
+      saveGeminiChats();
+      renderActiveChatMessages();
+      renderGeminiSidebar();
+      if (window.innerWidth < 768) toggleGeminiSidebar(false);
+    }
+
+    function startNewChat() {
+      const current = getActiveChat();
+      if (current && current.messages.length === 0) {
+        renderActiveChatMessages();
+        renderGeminiSidebar();
+        showToast('أنت بالفعل في محادثة جديدة جاهزة');
+        return;
+      }
+      createEmptyChatSession(true);
+      renderActiveChatMessages();
+      renderGeminiSidebar();
+      if (window.innerWidth < 768) toggleGeminiSidebar(false);
+    }
+
+    function promptRenameChat(chatId) {
+      const chat = geminiChats.find(c => c.id === chatId);
+      if (!chat) return;
+      const safeVal = (chat.title || '').replace(/"/g, '&quot;');
+      openCustomDialog(
+        'إعادة تسمية المحادثة',
+        `<label class="block text-xs font-bold mb-1.5">اكتب الاسم الجديد للمحادثة:</label>
+         <input id="rename-chat-input" type="text" value="${safeVal}" class="w-full bg-softBg dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-emeraldOfficial" />`,
+        [
+          {
+            label: 'إلغاء',
+            className: 'px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold',
+            onClick: () => closeCustomDialog()
+          },
+          {
+            label: 'حفظ الاسم',
+            className: 'px-4 py-2 rounded-xl bg-emeraldOfficial hover:bg-emeraldOfficial-light text-white text-xs font-bold shadow',
+            onClick: () => {
+              const newName = (document.getElementById('rename-chat-input')?.value || '').trim();
+              if (newName) {
+                chat.title = newName;
+                chat.isAutoNamed = true;
+                saveGeminiChats();
+                renderGeminiSidebar();
+                updateActiveChatHeaderLabel();
+                showToast('تم تعديل اسم المحادثة');
+              }
+              closeCustomDialog();
+            }
+          }
+        ]
+      );
+      setTimeout(() => document.getElementById('rename-chat-input')?.focus(), 50);
+    }
+
+    function promptDeleteChat(chatId) {
+      const chat = geminiChats.find(c => c.id === chatId);
+      if (!chat) return;
+      openCustomDialog(
+        'حذف المحادثة',
+        `<p>هل أنت متأكد من حذف المحادثة <strong>«${chat.title}»</strong> نهائياً؟</p>`,
+        [
+          {
+            label: 'إلغاء',
+            className: 'px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold',
+            onClick: () => closeCustomDialog()
+          },
+          {
+            label: 'حذف',
+            className: 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow',
+            onClick: () => {
+              geminiChats = geminiChats.filter(c => c.id !== chatId);
+              if (!geminiChats.length) {
+                createEmptyChatSession(true);
+              } else if (activeChatId === chatId) {
+                activeChatId = geminiChats[0].id;
+              }
+              saveGeminiChats();
+              renderActiveChatMessages();
+              renderGeminiSidebar();
+              closeCustomDialog();
+              showToast('تم حذف المحادثة');
+            }
+          }
+        ]
+      );
+    }
+
+    function updateActiveChatHeaderLabel() {
+      const lbl = document.getElementById('gemini-active-chat-label');
+      const chat = getActiveChat();
+      if (lbl) {
+        lbl.textContent = chat && chat.messages.length > 0
+          ? `${chat.title} • متصل بقاعدة بيانات المنصة`
+          : 'متصل بقاعدة بيانات المنصة';
+      }
+    }
+
+    // استدعاء مباشر لـ Gemini API مع دعم رابط الوسيط ومفاتيح AI Studio و Vertex Express
+    async function callGeminiWithBackoff(payload, maxRetries = 2) {
+      const proxyUrl = resolveActiveProxyUrl();
+      if (proxyUrl) {
+        let delay = 700;
+        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+          try {
+            const res = await fetch(proxyUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+            if (!text) throw new Error('Empty response');
+            return text;
+          } catch (err) {
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+            }
+          }
+        }
+      }
+
+      const token = resolveActiveApiKey();
+      const routes = [
+        { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(token)}` },
+        { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(token)}` },
+        { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(token)}` },
+        { url: `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(token)}` },
+        { url: `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(token)}` },
+        { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=` }
+      ];
+
+      const orderedRoutes = _activeGeminiRoute
+        ? [_activeGeminiRoute, ...routes.filter(r => r.url !== _activeGeminiRoute.url)]
+        : routes;
+
+      let lastErr = new Error('Connection failed');
+
+      for (const route of orderedRoutes) {
+        let delay = 700;
+        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+          try {
+            const res = await fetch(route.url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              const status = res.status;
+              if (status === 400 || status === 401 || status === 403 || status === 404) {
+                lastErr = new Error(`HTTP ${status}`);
+                break;
+              }
+              throw new Error(`HTTP ${status}`);
+            }
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+            if (!text) throw new Error('Empty response');
+            _activeGeminiRoute = route;
+            return text;
+          } catch (err) {
+            lastErr = err;
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+            }
+          }
+        }
+      }
+      throw lastErr;
+    }
+
+    // تسمية المحادثة تلقائياً عبر نموذج Gemini نفسه
+    async function autoNameChatWithGemini(chat, firstUserMsg, firstModelReply) {
+      if (!chat || chat.isAutoNamed) return;
+      try {
+        const titlePayload = {
+          contents: [{
+            role: 'user',
+            parts: [{
+              text: `اكتب عنواناً عربياً مختصراً جداً (من 2 إلى 5 كلمات فقط، بدون علامات تنصيص أو رموز أو نقاط) يصف موضوع هذه المحادثة:\nالسؤال: ${firstUserMsg}\nالرد: ${firstModelReply.slice(0, 260)}`
+            }]
+          }]
+        };
+        const generated = await callGeminiWithBackoff(titlePayload, 2);
+        const cleanTitle = (generated || '')
+          .replace(/["'«»*#`:\n\r]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 48);
+        if (cleanTitle && !chat.isAutoNamed) {
+          chat.title = cleanTitle;
+          chat.isAutoNamed = true;
+          saveGeminiChats();
+          renderGeminiSidebar();
+          updateActiveChatHeaderLabel();
+        }
+      } catch (e) {}
+    }
+
+    // بناء سياق معرفي شامل بكل ما تحتويه المنصة ليكون Gemini ملمّاً بها بالكامل
+    function buildPlatformSystemContext() {
+      const stripHtml = (str) => (str || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+      const decreesSummary = DECREES_DATA
+        .map(d => `- قرار/نشرة ${d.num}/${d.year} (${d.cat}): ${d.title}. التفاصيل: ${stripHtml(d.details)}`)
+        .join('\n');
+
+      const recordsSummary = RECORDS_DATA.map(r => {
+        const inner = r.innerTabs
+          ? r.innerTabs.map(t => `[${t.name}: ${stripHtml(t.body)}]`).join(' ')
+          : stripHtml(r.content);
+        return `- ${r.title} (${r.badge}): ${r.summary} | التفاصيل: ${inner}`;
+      }).join('\n');
+
+      const radiosSummary = RADIOS_DATA.map(r => `${r.title} (${r.vol})`).join('، ');
+
+      return `أنت Gemini، مساعد ذكاء اصطناعي حقيقي وذكي مدمج داخل منصة «دليل الأخصائي الذكي» للتربية الاجتماعية والاتحادات الطلابية للعام الدراسي 2026/2027.
+الموضوع المحوري للعام الدراسي: «الاتحادات الطلابية وطالب عالمي متجذر».
+مطور ومؤسس المنصة: الأستاذ ياسر محمد السيد السيد — مسؤول الاتحادات الطلابية — إدارة يوسف الصديق التعليمية — مديرية التربية والتعليم بمحافظة الفيوم.
+
+تعليمات الأداء:
+1. أجب بذكاء وتحليل ومرونة طبيعية باللغة العربية الواضحة والمهنية، ولا تقتصر على نصوص جامدة.
+2. لديك إلمام كامل بجميع بيانات المنصة أدناه، فاستشهد بها بدقة عند السؤال عن القرارات أو السجلات أو الأدوات، ويمكنك أيضاً صياغة مذكرات مالية وإدارية وخطط ومبادرات وإذاعات مدرسية وتحليل حالات تربوية والإجابة عن أي سؤال عام أو متخصص بذكاء وإبداع.
+3. نسّق إجاباتك بعناوين ونقاط واضحة تسهل قراءتها وطباعتها.
+
+[القرارات الوزارية والنشرات الـ 16 بالمنصة]:
+${decreesSummary}
+
+[السجلات الرسمية والأدلة المهنية بالمنصة]:
+${recordsSummary}
+
+[الإذاعات المدرسية المتوفرة (15 إذاعة كاملة ضمن 4 مجلدات)]:
+${radiosSummary}
+
+[أدوات الحقيبة الذكية]:
+- حاسبة ميزانية الاتحادات الطلابية (المادة 67 - القرار 62): 35% خدمة عامة ومعسكرات، 30% رحلات وزيارات، 15% مطبوعات ودروع وجوائز، 10% ندوات ومعارض، 5% أنشطة فصول، 5% احتياطي عام.
+- حاسبة تقييم المبادرات المدرسية (50 درجة عبر 10 معايير و6 خطوات تنفيذية).
+- مسابقة الرائد المثالي 2026/2027 (100 درجة عبر 8 معايير، وحوافز 2100–2500 جنيه).
+- ورقتا عمل: أصدقاء بيت العائلة المصرية، ومناهضة التدخين والمخدرات (الخط الساخن 16023 + 16 سؤالاً وجواباً).
+- مُنشئ النماذج الرسمية، وبنك المعلومات العامة، ومفكرة المهام اليومية.`;
+    }
+
+    function formatMarkdownArabic(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/^### (.*$)/gim, '<h4 class="font-extrabold text-navy dark:text-goldWarm mt-2 mb-1">$1</h4>')
+        .replace(/^## (.*$)/gim, '<h3 class="font-extrabold text-base text-navy dark:text-goldWarm mt-2 mb-1">$1</h3>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-extrabold">$1</strong>')
+        .replace(/^\* (.*$)/gim, '<li class="mr-4 list-disc">$1</li>')
+        .replace(/^- (.*$)/gim, '<li class="mr-4 list-disc">$1</li>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function printSingleReply(encodedText) {
+      const text = decodeURIComponent(encodedText);
+      triggerOfficialPrint('وثيقة مستخرجة من المساعد الذكي Gemini', `<div style="line-height:2;">${formatMarkdownArabic(text)}</div>`);
+    }
+
+    function appendChatMsg(role, text, isError = false) {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      const isUser = role === 'user';
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex items-start gap-3';
+
+      if (isUser) {
+        wrap.innerHTML = `<div class="bg-navy text-white rounded-2xl rounded-tl-none px-4 py-2.5 text-sm max-w-[85%] shadow">${formatMarkdownArabic(text)}</div>`;
+      } else if (isError) {
+        wrap.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center shrink-0 text-rose-600 font-bold">!</div>
+          <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-2xl rounded-tr-none p-4 text-sm leading-relaxed max-w-[90%] shadow-sm space-y-2.5">
+            <p class="text-rose-700 dark:text-rose-300 font-bold">${text}</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="retryLastGeminiQuery()" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs font-bold hover:opacity-90 transition">إعادة المحاولة</button>
+            </div>
+          </div>`;
+      } else {
+        const encoded = encodeURIComponent(text);
+        wrap.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-navy/10 dark:bg-white/10 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGradMain)"/></svg>
+          </div>
+          <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-tr-none p-4 text-sm leading-relaxed max-w-[90%] shadow-sm space-y-2.5">
+            <div>${formatMarkdownArabic(text)}</div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-end gap-3">
+              <button onclick="copyTextSafe(decodeURIComponent('${encoded}'))" class="text-[11px] font-bold text-emeraldOfficial hover:underline">نسخ الرد</button>
+              <button onclick="printSingleReply('${encoded}')" class="text-[11px] font-bold text-navy dark:text-goldWarm hover:underline">طباعة الرد</button>
+            </div>
+          </div>`;
+      }
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      const inp = document.getElementById('gemini-input');
+      if (!inp) return;
+      inp.value = text;
+      handleGeminiSend();
+    }
+
+    function retryLastGeminiQuery() {
+      if (!lastFailedQuery) return;
+      const inp = document.getElementById('gemini-input');
+      if (!inp) return;
+      inp.value = lastFailedQuery;
+      handleGeminiSend();
+    }
+
+    function clearChat() {
+      startNewChat();
+    }
+
+    async function handleGeminiSend() {
+      const inp = document.getElementById('gemini-input');
+      if (!inp) return;
+      const query = inp.value.trim();
+      if (!query) return;
+
+      const chat = getActiveChat();
+      const isFirstMessage = chat.messages.length === 0;
+
+      inp.value = '';
+      lastFailedQuery = '';
+      appendChatMsg('user', query);
+      chat.messages.push({ role: 'user', parts: [{ text: query }] });
+      chat.updatedAt = Date.now();
+
+      if (isFirstMessage && !chat.isAutoNamed) {
+        chat.title = query.length > 34 ? query.slice(0, 34) + '...' : query;
+      }
+
+      geminiChats = [chat, ...geminiChats.filter(c => c.id !== chat.id)];
+      saveGeminiChats();
+      renderGeminiSidebar();
+      updateActiveChatHeaderLabel();
+
+      const btn = document.getElementById('gemini-send-btn');
+      const typing = document.getElementById('gemini-typing');
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+      }
+      if (typing) typing.classList.remove('hidden');
+
+      try {
+        const payload = {
+          systemInstruction: { parts: [{ text: buildPlatformSystemContext() }] },
+          contents: chat.messages.slice(-14)
+        };
+
+        const reply = await callGeminiWithBackoff(payload);
+        chat.messages.push({ role: 'model', parts: [{ text: reply }] });
+        chat.updatedAt = Date.now();
+        saveGeminiChats();
+        appendChatMsg('model', reply);
+
+        if (isFirstMessage && !chat.isAutoNamed) {
+          autoNameChatWithGemini(chat, query, reply);
+        }
+      } catch (err) {
+        chat.messages.pop();
+        saveGeminiChats();
+        lastFailedQuery = query;
+        appendChatMsg('model', 'تعذر الوصول إلى خادم Gemini في الوقت الحالي. يرجى التأكد من الاتصال بالإنترنت ثم الضغط على «إعادة المحاولة».', true);
+      } finally {
+        if (typing) typing.classList.add('hidden');
+        if (btn) {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION & FULL STATE RESTORATION ON WINDOW LOAD
+    // =========================================================================
+    function restoreSavedAppState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dalil_app_state_v1'));
+        if (!saved) return;
+
+        if (saved.budgetTotal !== undefined && document.getElementById('budget-total')) {
+          document.getElementById('budget-total').value = saved.budgetTotal;
+        }
+        if (saved.budgetSchool !== undefined && document.getElementById('budget-school')) {
+          document.getElementById('budget-school').value = saved.budgetSchool;
+        }
+        if (saved.budgetAdmin !== undefined && document.getElementById('budget-admin')) {
+          document.getElementById('budget-admin').value = saved.budgetAdmin;
+        }
+        if (saved.formType && document.getElementById('form-type-select')) {
+          document.getElementById('form-type-select').value = saved.formType;
+        }
+        if (saved.formAdmin !== undefined && document.getElementById('form-admin')) {
+          document.getElementById('form-admin').value = saved.formAdmin;
+        }
+        if (saved.formSchool !== undefined && document.getElementById('form-school')) {
+          document.getElementById('form-school').value = saved.formSchool;
+        }
+        if (Array.isArray(saved.initSliders)) {
+          document.querySelectorAll('.init-slider').forEach((sl, i) => {
+            if (saved.initSliders[i] !== undefined) sl.value = saved.initSliders[i];
+          });
+        }
+        if (Array.isArray(saved.ldrSliders)) {
+          document.querySelectorAll('.ldr-slider').forEach((sl, i) => {
+            if (saved.ldrSliders[i] !== undefined) sl.value = saved.ldrSliders[i];
+          });
+        }
+        if (typeof saved.quizIdx === 'number') quizIdx = saved.quizIdx;
+        if (typeof saved.quizScore === 'number') quizScore = saved.quizScore;
+        if (saved.activeRecordFilter) filterRecords(saved.activeRecordFilter, true);
+        if (saved.activeTool) switchTool(saved.activeTool, true);
+        if (saved.activeTab) switchTab(saved.activeTab, true);
+      } catch (e) {}
+    }
+
+    window.onload = function () {
+      // Restore Dark Mode
+      if (localStorage.getItem('dalil_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('icon-sun').classList.remove('hidden');
+        document.getElementById('icon-moon').classList.add('hidden');
+      }
+
+      // Bind Global Search Inputs
+      document.getElementById('global-search-input').addEventListener('input', e => handleGlobalSearch(e.target.value));
+      document.getElementById('mobile-search-input').addEventListener('input', e => handleGlobalSearch(e.target.value));
+
+      // Initialize Evaluators & Base Views
+      renderRecords();
+      renderDecrees();
+      initInitiativeEvaluator();
+      initLeaderEvaluator();
+      renderRadios();
+      renderSmokingQA();
+      renderTasks();
+
+      // Restore All Saved User Work & Preferences
+      restoreSavedAppState();
+      calculateBudget(true);
+      updateInitiativeScore(true);
+      updateLeaderScore(true);
+      renderFormPreview(true);
+      renderQuiz();
+
+      // Restore Saved Gemini Conversations
+      loadGeminiChats();
+      renderActiveChatMessages();
+      renderGeminiSidebar();
+    };
+  </script>
+</body>
+</html>
