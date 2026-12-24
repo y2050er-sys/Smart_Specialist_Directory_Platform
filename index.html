@@ -2610,6 +2610,9 @@ function openSuggestModal() {
   document.getElementById("suggestModal").classList.add("show");
 }
 
+// رابط الربط السحابي المشترك مع لوحة الاستقبال (suggestions_admin.html)
+const SUGGESTIONS_CLOUD_URL = "https://script.google.com/macros/s/AKfycbxyA6NrEHD-aFGG15AhRqwVAwEX98ZKJffh7B7s-zL7IZIiFBm6iX03EGp6mMUhvoQKig/exec";
+
 function submitSuggestion() {
   const txt = (document.getElementById("sugText").value || "").trim();
   if (!txt) return showToast("⚠️ يرجى كتابة تفاصيل المقترح أولاً");
@@ -2624,14 +2627,28 @@ function submitSuggestion() {
     name: (document.getElementById("sugName").value || "أخصائي اجتماعي").trim(),
     org: (document.getElementById("sugOrg").value || "غير محدد").trim(),
     category: document.getElementById("sugCategory").value,
-    text: txt
+    text: txt,
+    status: "جديد",
+    devNote: ""
   };
   state.suggestions.unshift(entry);
   saveStateKey(STORAGE_KEYS.suggestions, state.suggestions);
+
+  // إرسال تلقائي فوري إلى لوحة الاستقبال السحابية إن كان الرابط مفعّلاً
+  const cloudUrl = (SUGGESTIONS_CLOUD_URL || localStorage.getItem("ssd_suggestions_cloud_url_v1") || "").trim();
+  if (cloudUrl) {
+    fetch(cloudUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(entry)
+    }).catch(() => {});
+  }
+
   document.getElementById("sugText").value = "";
   closeModal("suggestModal");
   renderAboutStats();
-  showToast(`✅ تم حفظ المقترح (${entry.day} ${entry.date} - ${entry.time})`);
+  showToast(`✅ تم إرسال وحفظ المقترح (${entry.day} ${entry.date} - ${entry.time})`);
 }
 
 function exportSuggestionsFile(fmt) {
