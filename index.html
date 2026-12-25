@@ -713,7 +713,7 @@
       background: #fff;
       border-top: 2px solid var(--gold);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       z-index: 1000;
       box-shadow: 0 -4px 16px rgba(9, 53, 40, 0.08);
     }
@@ -767,6 +767,305 @@
       box-shadow: var(--shadow-lg); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    
+    /* ===== RECORD EDITOR TAB & MICROSOFT WORD-LIKE EDITOR MODAL ===== */
+    .edited-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, #eef6ff 0%, #f5f9ff 100%);
+      border: 1px solid #b9d4f7;
+      border-right: 4px solid #2b579a;
+      border-radius: 9px;
+      padding: 6px 10px;
+      margin-bottom: 4px;
+    }
+    .edited-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #1f447a;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-delete-edit {
+      background: #fdecea;
+      color: #b71c1c;
+      border: 1px solid #f2b8b5;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s;
+    }
+    .btn-delete-edit:hover {
+      background: #c0392b;
+      color: #fff;
+      border-color: #c0392b;
+    }
+
+    .word-modal-box {
+      background: #f3f5f7;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1040px;
+      height: 92vh;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(9, 30, 60, 0.34);
+      border: 2px solid #2b579a;
+    }
+    .word-titlebar {
+      background: linear-gradient(90deg, #1b3f73 0%, #2b579a 100%);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .word-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .word-w-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #fff;
+      color: #2b579a;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .word-doc-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .word-save-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      color: #e6f2ff;
+      border: 1px solid rgba(255,255,255,0.32);
+      white-space: nowrap;
+    }
+    .word-save-pill.saved {
+      background: #1b7a4e;
+      color: #fff;
+      border-color: #7ee2b0;
+    }
+    .word-title-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .word-ribbon {
+      background: #f5f7fa;
+      border-bottom: 1.5px solid #cfd8e3;
+      padding: 7px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .word-grp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 7px;
+      margin-left: 4px;
+      border-left: 1px solid #d4dde8;
+    }
+    .word-grp:last-child { border-left: none; }
+    .w-btn {
+      background: #fff;
+      border: 1px solid #ccd6e2;
+      color: #1e2d3d;
+      border-radius: 6px;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .w-btn:hover {
+      background: #e5effc;
+      border-color: #2b579a;
+      color: #1b3f73;
+    }
+    .w-select {
+      height: 30px;
+      border: 1px solid #ccd6e2;
+      border-radius: 6px;
+      background: #fff;
+      padding: 0 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: #1e2d3d;
+      outline: none;
+    }
+    .w-color-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fff;
+      border: 1px solid #ccd6e2;
+      border-radius: 6px;
+      padding: 0 5px;
+      height: 30px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #1e2d3d;
+    }
+    .w-color-wrap input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .word-workspace {
+      flex: 1;
+      overflow-y: auto;
+      background: #dde3ea;
+      padding: 20px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .word-paper {
+      width: 100%;
+      max-width: 810px;
+      min-height: 920px;
+      background: #ffffff;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.16);
+      border: 1px solid #c5cfd9;
+      padding: 32px 36px;
+      color: #111;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      outline: none;
+      direction: rtl;
+      text-align: right;
+    }
+    .word-paper:focus {
+      box-shadow: 0 5px 24px rgba(43, 87, 154, 0.24);
+      border-color: #2b579a;
+    }
+    .word-paper h3 {
+      color: #fff;
+      background: var(--primary);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin: 14px 0 8px;
+      font-size: 0.98rem;
+      border-right: 4px solid var(--gold);
+    }
+    .word-paper h4 {
+      color: var(--primary-dark);
+      margin: 12px 0 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    .word-paper ul, .word-paper ol { padding-right: 22px; margin-bottom: 10px; }
+    .word-paper table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .word-paper th, .word-paper td { border: 1px solid #555; padding: 6px 8px; text-align: right; }
+    .word-paper th { background: #e7f2ee; color: #093528; }
+
+    .word-statusbar {
+      background: #2b579a;
+      color: #eef5ff;
+      padding: 5px 14px;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .word-footer {
+      padding: 10px 14px;
+      background: #f5f7fa;
+      border-top: 1px solid #cfd8e3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .choice-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .choice-card-btn {
+      background: #f9fbfa;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .choice-card-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+    .choice-card-btn.edited-opt {
+      border-color: #2b579a;
+      background: #eef5ff;
+    }
+    .choice-card-btn.edited-opt:hover {
+      background: #2b579a;
+      color: #fff;
+    }
+    .choice-card-btn.edited-opt:hover small { color: #dceaff !important; }
+    @media (max-width: 720px) {
+      .word-paper { padding: 18px 14px; }
+      .choice-btn-grid { grid-template-columns: 1fr; }
+      .nav-btn .nl { font-size: 0.56rem; }
+    }
 
     /* ===== PRINTABLE AREA ===== */
     #printContainer { display: none; }
@@ -988,6 +1287,28 @@
       <div id="recordsGrid" class="cards-grid"></div>
     </section>
 
+
+    <!-- ==================== TAB 2.5: EDIT RECORDS (تعديل سجلات) ==================== -->
+    <section id="tab-edit_records" class="tab-view">
+      <div class="sec-head" style="margin-top:4px;">
+        <div class="sec-title"><span class="dot"></span> 📝 تعديل السجلات المدرسية (محرر شبيه بـ Word)</div>
+        <span class="sec-sub" id="editRecordsCounterText"></span>
+      </div>
+      <div class="alert-box alert-ok" style="margin-top:0; margin-bottom:12px;">
+        ✏️ يمكنك تعديل أي سجل مباشرة بنظام شبيه بـ <strong>Microsoft Word</strong>، وحفظ تعديلاتك الخاصة على جهازك حتى بعد إغلاق الصفحة، مع إمكانية طباعة أو تنزيل النسخة الأصلية أو المعدّلة الخاصة بك، أو حذف التعديل في أي وقت.
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="editRecSearch" placeholder="ابحث باسم السجل المراد تعديله..." oninput="renderEditRecords(); saveViewState();" />
+        <select id="editRecStatusFilter" onchange="renderEditRecords(); saveViewState();">
+          <option value="all">كل السجلات</option>
+          <option value="edited">السجلات المعدّلة فقط ✏️</option>
+          <option value="original">السجلات غير المعدّلة</option>
+        </select>
+      </div>
+      <div id="editRecCategoryPills" class="pills-row"></div>
+      <div id="editRecordsGrid" class="cards-grid"></div>
+    </section>
+
     <!-- ==================== TAB 3: MINISTERIAL DECISIONS ==================== -->
     <section id="tab-decisions" class="tab-view">
       <div class="sec-head" style="margin-top:4px;">
@@ -1138,6 +1459,9 @@
     <button class="nav-btn" data-tab="records" onclick="switchTab('records')">
       <span class="ni">📁</span><span class="nl">السجلات</span>
     </button>
+    <button class="nav-btn" data-tab="edit_records" onclick="switchTab('edit_records')">
+      <span class="ni">📝</span><span class="nl">تعديل سجلات</span>
+    </button>
     <button class="nav-btn" data-tab="decisions" onclick="switchTab('decisions')">
       <span class="ni">⚖️</span><span class="nl">القرارات</span>
     </button>
@@ -1228,6 +1552,143 @@
     </div>
   </div>
 
+
+  <!-- ===== WORD-LIKE RECORD EDITOR MODAL ===== -->
+  <div id="wordEditorModal" class="modal-backdrop" onclick="if(event.target===this) closeWordEditor()">
+    <div class="word-modal-box">
+      <div class="word-titlebar">
+        <div class="word-title-left">
+          <span class="word-w-icon" title="محرر المستندات">W</span>
+          <div style="min-width:0;">
+            <div id="wordEditorTitle" class="word-doc-title">محرر السجل</div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+              <span id="wordEditorStatusPill" class="word-save-pill">النسخة الأصلية</span>
+              <span id="wordEditorSavedTime" style="font-size:0.68rem; color:#d2e4ff;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="word-title-actions">
+          <button id="wordEditorDeleteEditBtn" class="btn-delete-edit" style="display:none;" onclick="requestDeleteRecordEdit(state.editingRecordId)">🗑️ حذف التعديل</button>
+          <button class="modal-close" onclick="closeWordEditor()" title="إغلاق المحرر">✕</button>
+        </div>
+      </div>
+
+      <!-- Microsoft Word Style Formatting Ribbon -->
+      <div class="word-ribbon" role="toolbar" aria-label="شريط أدوات تنسيق المستند">
+        <div class="word-grp">
+          <button class="w-btn" type="button" onclick="wordCmd('undo')" title="تراجع">↶</button>
+          <button class="w-btn" type="button" onclick="wordCmd('redo')" title="إعادة">↷</button>
+        </div>
+        <div class="word-grp">
+          <select class="w-select" onchange="wordCmd('fontName', this.value)" title="نوع الخط">
+            <option value="Cairo">Cairo (الافتراضي)</option>
+            <option value="Tajawal">Tajawal</option>
+            <option value="Arial">Arial</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Traditional Arabic">Traditional Arabic</option>
+          </select>
+          <select class="w-select" onchange="wordCmd('fontSize', this.value)" title="حجم الخط">
+            <option value="3">حجم عادي</option>
+            <option value="2">صغير</option>
+            <option value="4">متوسط</option>
+            <option value="5">كبير</option>
+            <option value="6">عنوان كبير</option>
+          </select>
+        </div>
+        <div class="word-grp">
+          <button class="w-btn" type="button" onclick="wordCmd('bold')" title="عريض"><strong>B</strong></button>
+          <button class="w-btn" type="button" onclick="wordCmd('italic')" title="مائل"><em>I</em></button>
+          <button class="w-btn" type="button" onclick="wordCmd('underline')" title="تسطير"><u>U</u></button>
+          <button class="w-btn" type="button" onclick="wordCmd('strikeThrough')" title="يتوسطه خط"><s>S</s></button>
+          <label class="w-color-wrap" title="لون النص">A<input type="color" value="#0f4c3a" onchange="wordCmd('foreColor', this.value)" /></label>
+          <label class="w-color-wrap" title="تمييز النص">🖍️<input type="color" value="#fff59d" onchange="wordCmd('hiliteColor', this.value)" /></label>
+        </div>
+        <div class="word-grp">
+          <button class="w-btn" type="button" onclick="wordCmd('justifyRight')" title="محاذاة لليمين">يمين</button>
+          <button class="w-btn" type="button" onclick="wordCmd('justifyCenter')" title="توسيط">وسط</button>
+          <button class="w-btn" type="button" onclick="wordCmd('justifyLeft')" title="محاذاة لليسار">يسار</button>
+          <button class="w-btn" type="button" onclick="wordCmd('justifyFull')" title="ضبط الفقرة">ضبط</button>
+        </div>
+        <div class="word-grp">
+          <button class="w-btn" type="button" onclick="wordCmd('insertUnorderedList')" title="قائمة نقطية">• قائمة</button>
+          <button class="w-btn" type="button" onclick="wordCmd('insertOrderedList')" title="قائمة مرقمة">1. مرقمة</button>
+          <button class="w-btn" type="button" onclick="wordInsertTableRow()" title="إضافة صف جديد للجدول">+ صف جدول</button>
+          <button class="w-btn" type="button" onclick="wordInsertPageBreak()" title="إدراج فاصل صفحة للطباعة">+ فاصل صفحة</button>
+          <button class="w-btn" type="button" onclick="wordCmd('removeFormat')" title="إزالة التنسيق">مسح تنسيق</button>
+        </div>
+      </div>
+
+      <!-- Editable A4 Paper Canvas -->
+      <div class="word-workspace">
+        <div id="wordEditorPaper" class="word-paper" contenteditable="true" spellcheck="true" oninput="onWordPaperInput()"></div>
+      </div>
+
+      <div class="word-statusbar">
+        <span id="wordCountInfo">الكلمات: 0 | الحروف: 0</span>
+        <span>💡 انقر على أي نص أو خانة جدول للتعديل مباشرة — يُحفظ تعديلك على جهازك بشكل دائم</span>
+      </div>
+
+      <div class="word-footer">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="speakWordEditorContent()">🔊 استماع</button>
+          <button class="btn btn-primary" onclick="saveWordEditorChanges()">💾 حفظ التعديل</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="printWordEditorContent()">🖨️ طباعة</button>
+          <button class="btn btn-primary" style="background:#2b579a;" onclick="downloadFromWordEditor()">⬇ تحميل (Word)</button>
+          <button class="btn btn-outline" onclick="closeWordEditor()">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DOWNLOAD CHOICE MODAL (ORIGINAL vs EDITED) ===== -->
+  <div id="downloadChoiceModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('downloadChoiceModal')">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head" style="background:#2b579a;">
+        <h3>⬇ اختيار نسخة التنزيل</h3>
+        <button class="modal-close" onclick="closeModal('downloadChoiceModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="downloadChoiceMsg" style="font-weight:700; color:var(--primary-dark);"></p>
+        <p style="font-size:0.82rem; color:var(--muted);">يمكنك تنزيل النسخة الأصلية للمنصة أو النسخة التي قمت بتعديلها وحفظها بنفسك:</p>
+        <div class="choice-btn-grid">
+          <button class="choice-card-btn" id="btnChooseOriginalDl">
+            <span style="font-size:1.6rem;">📄</span>
+            <strong>تنزيل الملف الأصلي</strong>
+            <small style="color:var(--muted); font-size:0.75rem;">النسخة الأساسية للمنصة بدون تعديلاتك</small>
+          </button>
+          <button class="choice-card-btn edited-opt" id="btnChooseEditedDl">
+            <span style="font-size:1.6rem;">✏️</span>
+            <strong>تنزيل الملف المعدّل الخاص بي</strong>
+            <small style="color:#1f447a; font-size:0.75rem;">النسخة التي قمت بتعديلها وحفظها</small>
+          </button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('downloadChoiceModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DELETE EDIT WARNING MODAL ===== -->
+  <div id="deleteEditModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('deleteEditModal')">
+    <div class="modal-box" style="max-width:470px;">
+      <div class="modal-head" style="background:var(--danger);">
+        <h3>⚠️ تحذير: حذف التعديل</h3>
+        <button class="modal-close" onclick="closeModal('deleteEditModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteEditMsg" style="font-weight:800; color:var(--text); font-size:0.95rem;"></p>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:8px;">عند الضغط على «حذف» سيتم مسح التعديل الذي قمت به واستعادة النسخة الأصلية للسجل. أما عند الضغط على «إغلاق الأمر» فسيبقى تعديلك محفوظاً كما هو.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('deleteEditModal')">إغلاق الأمر</button>
+        <button class="btn btn-danger" style="background:var(--danger); color:#fff;" id="confirmDeleteEditBtn">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== PRINT CONTAINER & TOAST ===== -->
   <div id="printContainer"></div>
   <div id="toast" class="toast"></div>
@@ -1280,7 +1741,8 @@ const STORAGE_KEYS = {
   suggestions: "ssd_suggestions_v2",
   harvest: "ssd_harvest_items_v2",
   viewState: "ssd_view_state_v3",
-  navStack: "ssd_nav_stack_v3"
+  navStack: "ssd_nav_stack_v3",
+  editedRecords: "ssd_edited_records_v1"
 };
 
 let state = {
@@ -1298,7 +1760,11 @@ let state = {
   currentSmartTool: "personal",
   currentModalItem: null,
   currentModalKind: null,
-  navStack: []
+  navStack: [],
+  editedRecords: {},
+  editRecFilter: "الكل",
+  editingRecordId: null,
+  wordEditorDirty: false
 };
 
 function loadState() {
@@ -1324,6 +1790,8 @@ function loadState() {
     state.harvestItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.harvest) || "[]");
     const savedStack = JSON.parse(localStorage.getItem(STORAGE_KEYS.navStack) || "[]");
     if (Array.isArray(savedStack)) state.navStack = savedStack.slice(-40);
+    const savedEdits = JSON.parse(localStorage.getItem(STORAGE_KEYS.editedRecords) || "{}");
+    if (savedEdits && typeof savedEdits === "object") state.editedRecords = savedEdits;
   } catch (e) { console.error(e); }
 }
 
@@ -1371,6 +1839,9 @@ function saveViewState() {
       recDownloadFilter: document.getElementById("recDownloadFilter")?.value || "all",
       decSearch: document.getElementById("decSearch")?.value || "",
       decTypeFilter: document.getElementById("decTypeFilter")?.value || "all",
+      editRecSearch: document.getElementById("editRecSearch")?.value || "",
+      editRecStatusFilter: document.getElementById("editRecStatusFilter")?.value || "all",
+      editRecFilter: state.editRecFilter || "الكل",
       scrollY: window.scrollY || 0
     };
     saveStateKey(STORAGE_KEYS.viewState, payload);
@@ -1380,7 +1851,7 @@ function saveViewState() {
 function updateBackButtonUI() {
   const btn = document.getElementById("hdrBackBtn");
   if (!btn) return;
-  const anyModal = ["docModal", "suggestModal", "redownloadModal"].some(
+  const anyModal = ["docModal", "suggestModal", "redownloadModal", "wordEditorModal", "downloadChoiceModal", "deleteEditModal"].some(
     id => document.getElementById(id)?.classList.contains("show")
   );
   const drawerOpen = document.getElementById("geminiHelperDrawer")?.classList.contains("open");
@@ -1416,6 +1887,7 @@ function applySnapshot(snap) {
   if (navBtn) navBtn.classList.add("active");
 
   if (state.activeTab === "records") renderRecords();
+  if (state.activeTab === "edit_records") renderEditRecords();
   if (state.activeTab === "decisions") renderDecisions();
   if (state.activeTab === "tools") { renderToolsNav(); renderToolWorkspace(); }
   if (state.activeTab === "about") renderAboutStats();
@@ -1443,11 +1915,11 @@ function applySnapshot(snap) {
 
 function goBackOneStep(fromPopState) {
   // 1) Close secondary overlays first (1 step back)
-  for (const mid of ["redownloadModal", "suggestModal"]) {
+  for (const mid of ["deleteEditModal", "downloadChoiceModal", "wordEditorModal", "redownloadModal", "suggestModal"]) {
     const el = document.getElementById(mid);
     if (el && el.classList.contains("show")) {
-      el.classList.remove("show");
-      updateBackButtonUI();
+      if (mid === "wordEditorModal") { closeWordEditor(); }
+      else { el.classList.remove("show"); updateBackButtonUI(); }
       return;
     }
   }
@@ -1486,7 +1958,7 @@ function goBackOneStep(fromPopState) {
 }
 
 window.addEventListener("popstate", () => {
-  const anyModal = ["docModal", "suggestModal", "redownloadModal"].some(
+  const anyModal = ["docModal", "suggestModal", "redownloadModal", "wordEditorModal", "downloadChoiceModal", "deleteEditModal"].some(
     id => document.getElementById(id)?.classList.contains("show")
   );
   const drawerOpen = document.getElementById("geminiHelperDrawer")?.classList.contains("open");
@@ -1504,6 +1976,7 @@ function switchTab(tabId, skipTrack) {
   const navBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
   if (navBtn) navBtn.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (tabId === "edit_records") renderEditRecords();
   if (tabId === "about") renderAboutStats();
   if (tabId === "gemini") { ensureActiveChat(); renderGeminiUI(); }
   if (!skipTrack) recordNavStep();
@@ -3063,6 +3536,309 @@ function escapeHtml(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
+
+// =========================================================================
+// 12.5. RECORD EDITOR TAB (تعديل سجلات) — WORD-LIKE EDITOR + PERSISTENCE
+// =========================================================================
+function setEditRecordsFilter(catName) {
+  state.editRecFilter = catName;
+  renderEditRecords();
+  saveViewState();
+}
+
+function renderEditRecords() {
+  const cats = ["الكل", "السجلات المدرسية", "الخطط والبرامج", "الأنشطة والمبادرات", "الاتحادات الطلابية", "المسابقات", "التقارير", "الحالات الفردية", "التدريب المهني"];
+  const pills = document.getElementById("editRecCategoryPills");
+  if (!pills) return;
+  pills.innerHTML = cats.map(c =>
+    `<button class="pill ${state.editRecFilter === c ? "active" : ""}" onclick="setEditRecordsFilter('${c}')">${c}</button>`
+  ).join("");
+
+  const q = (document.getElementById("editRecSearch")?.value || "").trim().toLowerCase();
+  const statusFilter = document.getElementById("editRecStatusFilter")?.value || "all";
+
+  const filtered = RECORDS_DB.filter(r => {
+    const isEdited = !!state.editedRecords[r.id];
+    if (state.editRecFilter !== "الكل" && r.key !== state.editRecFilter) return false;
+    if (statusFilter === "edited" && !isEdited) return false;
+    if (statusFilter === "original" && isEdited) return false;
+    if (q && !(r.title + " " + r.summary + " " + r.key + " " + r.content).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const totalEdited = Object.keys(state.editedRecords || {}).length;
+  const counterEl = document.getElementById("editRecordsCounterText");
+  if (counterEl) {
+    counterEl.textContent = `المعروض: ${filtered.length} من ${RECORDS_DB.length} سجل | المعدّلة والمحفوظة: ${totalEdited}`;
+  }
+
+  const grid = document.getElementById("editRecordsGrid");
+  if (!grid) return;
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="tool-panel" style="grid-column:1/-1; text-align:center;">لا توجد سجلات مطابقة للبحث أو الفلتر المحدد.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(r => {
+    const editObj = state.editedRecords[r.id];
+    const isEdited = !!editObj;
+    const isDl = !!state.downloads[r.id];
+    const editedBar = isEdited ? `
+      <div class="edited-card-bar">
+        <span class="edited-tag">✏️ معدّل ومحفوظ (${escapeHtml(editObj.updatedLabel || "")})</span>
+        <button class="btn-delete-edit" onclick="requestDeleteRecordEdit('${r.id}')">🗑️ حذف التعديل</button>
+      </div>` : "";
+    return `
+      <article class="doc-card">
+        ${editedBar}
+        <div class="doc-badges">
+          <span class="badge badge-green">${r.key}</span>
+          <span class="badge badge-gold">${r.badge}</span>
+          ${isDl ? '<span class="badge badge-downloaded">تم تنزيله ✓</span>' : ''}
+        </div>
+        <h3>${r.title}</h3>
+        <p>${r.summary}</p>
+        <div class="doc-actions">
+          <button class="btn btn-primary btn-sm" style="background:#2b579a;" onclick="openWordEditor('${r.id}')">✏️ تعديل السجل</button>
+          <button class="btn btn-outline btn-sm" onclick="speakEditRecord('${r.id}')">🔊 استماع</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadEditRecord('${r.id}')">⬇ تنزيل</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function getEffectiveRecordHtml(recId) {
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  if (!rec) return "";
+  return state.editedRecords[recId]?.html || rec.content;
+}
+
+function openWordEditor(recId) {
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  if (!rec) return;
+  state.editingRecordId = recId;
+  state.wordEditorDirty = false;
+
+  const editObj = state.editedRecords[recId];
+  document.getElementById("wordEditorTitle").textContent = rec.title;
+  const paper = document.getElementById("wordEditorPaper");
+  paper.innerHTML = editObj ? editObj.html : rec.content;
+
+  updateWordEditorHeaderState();
+  updateWordCounts();
+
+  document.getElementById("wordEditorModal").classList.add("show");
+  trackVisit("edit_rec:" + rec.id, "تعديل: " + rec.title, "تعديل سجلات", "rec", rec.id);
+  updateBackButtonUI();
+  setTimeout(() => { paper.scrollTop = 0; }, 30);
+}
+
+function updateWordEditorHeaderState() {
+  const recId = state.editingRecordId;
+  const editObj = recId ? state.editedRecords[recId] : null;
+  const pill = document.getElementById("wordEditorStatusPill");
+  const timeEl = document.getElementById("wordEditorSavedTime");
+  const delBtn = document.getElementById("wordEditorDeleteEditBtn");
+
+  if (editObj) {
+    pill.textContent = state.wordEditorDirty ? "جارٍ التعديل (غير محفوظ)" : "معدّل ومحفوظ ✓";
+    pill.className = "word-save-pill" + (state.wordEditorDirty ? "" : " saved");
+    timeEl.textContent = editObj.updatedLabel ? ("آخر حفظ: " + editObj.updatedLabel) : "";
+    delBtn.style.display = "inline-flex";
+  } else {
+    pill.textContent = state.wordEditorDirty ? "تعديل جديد (غير محفوظ)" : "النسخة الأصلية";
+    pill.className = "word-save-pill";
+    timeEl.textContent = "";
+    delBtn.style.display = "none";
+  }
+}
+
+function updateWordCounts() {
+  const paper = document.getElementById("wordEditorPaper");
+  const txt = (paper?.innerText || "").trim();
+  const words = txt ? txt.split(/\s+/).length : 0;
+  const chars = txt.length;
+  const el = document.getElementById("wordCountInfo");
+  if (el) el.textContent = `الكلمات: ${words.toLocaleString("ar-EG")} | الحروف: ${chars.toLocaleString("ar-EG")}`;
+}
+
+let _wordAutoSaveTimer = null;
+function onWordPaperInput() {
+  state.wordEditorDirty = true;
+  updateWordEditorHeaderState();
+  updateWordCounts();
+  clearTimeout(_wordAutoSaveTimer);
+  _wordAutoSaveTimer = setTimeout(() => {
+    if (state.editingRecordId && state.wordEditorDirty) {
+      saveWordEditorChanges(true);
+    }
+  }, 1500);
+}
+
+function wordCmd(cmd, val) {
+  const paper = document.getElementById("wordEditorPaper");
+  if (paper) paper.focus();
+  try {
+    document.execCommand(cmd, false, val === undefined ? null : val);
+  } catch (e) {}
+  onWordPaperInput();
+}
+
+function wordInsertTableRow() {
+  const paper = document.getElementById("wordEditorPaper");
+  if (!paper) return;
+  let targetTable = null;
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount) {
+    let node = sel.anchorNode;
+    while (node && node !== paper) {
+      if (node.nodeName === "TABLE") { targetTable = node; break; }
+      node = node.parentNode;
+    }
+  }
+  if (!targetTable) {
+    const tables = paper.querySelectorAll("table");
+    if (tables.length) targetTable = tables[tables.length - 1];
+  }
+  if (!targetTable) {
+    showToast("لا يوجد جدول في هذا السجل لإضافة صف إليه");
+    return;
+  }
+  const tbody = targetTable.tBodies[0] || targetTable;
+  const refRow = tbody.rows[tbody.rows.length - 1] || targetTable.rows[0];
+  const colCount = refRow ? refRow.cells.length : 4;
+  const tr = document.createElement("tr");
+  for (let i = 0; i < colCount; i++) {
+    const td = document.createElement("td");
+    td.style.height = "26px";
+    td.innerHTML = i === 0 && tbody.rows.length ? String(tbody.rows.length + 1) : "&nbsp;";
+    tr.appendChild(td);
+  }
+  tbody.appendChild(tr);
+  onWordPaperInput();
+  showToast("✅ تمت إضافة صف جديد للجدول");
+}
+
+function wordInsertPageBreak() {
+  wordCmd("insertHTML", '<div class="page-break"></div><p><br/></p>');
+  showToast("✅ تم إدراج فاصل صفحة للطباعة");
+}
+
+function saveWordEditorChanges(silent) {
+  const recId = state.editingRecordId;
+  if (!recId) return;
+  const paper = document.getElementById("wordEditorPaper");
+  if (!paper) return;
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const label = `${now.getFullYear()}/${pad(now.getMonth()+1)}/${pad(now.getDate())} — ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+  state.editedRecords[recId] = {
+    html: paper.innerHTML,
+    updatedAt: now.toISOString(),
+    updatedLabel: label
+  };
+  saveStateKey(STORAGE_KEYS.editedRecords, state.editedRecords);
+  state.wordEditorDirty = false;
+  updateWordEditorHeaderState();
+  renderEditRecords();
+  if (!silent) showToast("💾 تم حفظ تعديلك بنجاح وسيبقى محفوظاً دائماً");
+}
+
+function closeWordEditor() {
+  if (state.editingRecordId && state.wordEditorDirty) {
+    saveWordEditorChanges(true);
+  }
+  document.getElementById("wordEditorModal").classList.remove("show");
+  state.editingRecordId = null;
+  state.wordEditorDirty = false;
+  updateBackButtonUI();
+}
+
+function speakWordEditorContent() {
+  const paper = document.getElementById("wordEditorPaper");
+  const title = document.getElementById("wordEditorTitle")?.textContent || "";
+  if (paper) speakText(title + ". " + paper.innerText);
+}
+
+function printWordEditorContent() {
+  const recId = state.editingRecordId;
+  if (!recId) return;
+  if (state.wordEditorDirty) saveWordEditorChanges(true);
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  const paper = document.getElementById("wordEditorPaper");
+  if (rec && paper) {
+    printOfficialDocument(rec.title, paper.innerHTML);
+  }
+}
+
+function downloadFromWordEditor() {
+  const recId = state.editingRecordId;
+  if (!recId) return;
+  if (state.wordEditorDirty) saveWordEditorChanges(true);
+  downloadEditRecord(recId);
+}
+
+function speakEditRecord(recId) {
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  if (!rec) return;
+  const htmlContent = getEffectiveRecordHtml(recId);
+  speakText(rec.title + ". " + htmlContent);
+}
+
+function downloadEditRecord(recId) {
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  if (!rec) return;
+  const editObj = state.editedRecords[recId];
+
+  if (!editObj) {
+    // لم يُعدّل الملف: ينزل الملف الأصلي مباشرة
+    triggerDownload(rec.id, rec.title, rec.title, rec.content);
+    return;
+  }
+
+  // الملف تم تعديله: اسأل المستخدم (الملف الأصلي أم المعدّل الخاص به)
+  document.getElementById("downloadChoiceMsg").textContent = `لقد قمت بتعديل سجل «${rec.title}». أي نسخة تريد تنزيلها؟`;
+  document.getElementById("btnChooseOriginalDl").onclick = () => {
+    closeModal("downloadChoiceModal");
+    triggerDownload(rec.id + "_orig", rec.title + " - الأصلي", rec.title, rec.content);
+  };
+  document.getElementById("btnChooseEditedDl").onclick = () => {
+    closeModal("downloadChoiceModal");
+    triggerDownload(rec.id + "_edited", rec.title + " - المعدل الخاص بي", rec.title, editObj.html);
+  };
+  document.getElementById("downloadChoiceModal").classList.add("show");
+  updateBackButtonUI();
+}
+
+function requestDeleteRecordEdit(recId) {
+  const rec = RECORDS_DB.find(x => x.id === recId);
+  if (!rec || !state.editedRecords[recId]) return;
+
+  document.getElementById("deleteEditMsg").textContent = `هل تريد حذف التعديل الذي قمت به على «${rec.title}»؟`;
+  document.getElementById("confirmDeleteEditBtn").onclick = () => {
+    delete state.editedRecords[recId];
+    saveStateKey(STORAGE_KEYS.editedRecords, state.editedRecords);
+    closeModal("deleteEditModal");
+
+    // إذا كان المحرر مفتوحاً على نفس السجل، استعد النص الأصلي فوراً
+    if (state.editingRecordId === recId) {
+      state.wordEditorDirty = false;
+      const paper = document.getElementById("wordEditorPaper");
+      if (paper) paper.innerHTML = rec.content;
+      updateWordEditorHeaderState();
+      updateWordCounts();
+    }
+
+    renderEditRecords();
+    showToast("🗑️ تم حذف التعديل واستعادة السجل الأصلي");
+  };
+  document.getElementById("deleteEditModal").classList.add("show");
+  updateBackButtonUI();
+}
+
 // =========================================================================
 // 13. INITIALIZATION
 // =========================================================================
@@ -3074,6 +3850,9 @@ function restoreSavedViewState() {
       if (document.getElementById("recDownloadFilter")) document.getElementById("recDownloadFilter").value = saved.recDownloadFilter || "all";
       if (document.getElementById("decSearch")) document.getElementById("decSearch").value = saved.decSearch || "";
       if (document.getElementById("decTypeFilter")) document.getElementById("decTypeFilter").value = saved.decTypeFilter || "all";
+      if (document.getElementById("editRecSearch")) document.getElementById("editRecSearch").value = saved.editRecSearch || "";
+      if (document.getElementById("editRecStatusFilter")) document.getElementById("editRecStatusFilter").value = saved.editRecStatusFilter || "all";
+      if (saved.editRecFilter) state.editRecFilter = saved.editRecFilter;
 
       applySnapshot({
         tab: saved.tab,
@@ -3112,6 +3891,7 @@ window.addEventListener("DOMContentLoaded", () => {
   loadState();
   renderHome();
   renderRecords();
+  renderEditRecords();
   renderDecisions();
   renderToolsNav();
   renderToolWorkspace();
